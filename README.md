@@ -116,7 +116,7 @@ The PDFs of the manual (see `src/data/README.md`) and the development runs made 
 
 ## Citation
 
-Darryl Teo, Adharsha Sam, Rakesh Nagi, and Nuno Antunes Ribeiro. Manual Labour: Scaffolded Language Model Agents Turn the Airport CDM Manual into a Class Model. Submitted to the Aviation Innovation Conference for Asia-Pacific (AICAP 2027).
+Darryl Teo, Adharsha Sam, Rakesh Nagi, and Nuno Antunes Ribeiro. Manual Labour: Scaffolded Language Model Agents Turn the Airport CDM Manual into a Class Model. Accepted at the Aviation Innovation Conference for Asia-Pacific (AICAP 2027), Singapore, 27 to 29 January 2027.
 
 ## Licence
 
