@@ -1,0 +1,244 @@
+<!-- Numbers: a key in double braces is filled at build from paper/numbers.tex or src/data/facts.json. Never type a result here. -->
+
+<!-- ===================== A. WHY (3:40) ===================== -->
+<section class="slide" id="s-title" data-section="A Why" data-t="25" data-nonum="1" data-title="Manual Labour">
+  <canvas class="full" id="cv-title" width="1920" height="1080"></canvas>
+  <div class="kicker">AICAP 2027 · NTU Singapore</div>
+  <div class="hero">Manual<br>Labour</div>
+  <p class="subtitle">Scaffolded language model agents turn the airport CDM manual into a class model</p>
+  <div class="authors">Darryl Teo · Adharsha Sam · Rakesh Nagi · Nuno Antunes Ribeiro<span>Aviation Studies Institute, Singapore University of Technology and Design</span><span>github.com/darrylteo/acdm-uml-agents</span></div>
+  <aside class="notes">
+    <p>Good morning. I'm Darryl from the Aviation Studies Institute at SUTD. The title is a pun, and the talk is about removing the labour from one particular manual: the EUROCONTROL Airport CDM manual.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s-hook" data-section="A Why" data-t="75">
+  <div class="kicker">The problem</div>
+  <h1 class="claim">A-CDM teams turn the same manual into <em>different models</em></h1>
+  <div class="body">
+    <div class="prose panel" id="hook-prose">
+      <div class="prose-h">Milestone 6 · Landed</div>
+      <p><span data-k="1">ALDT - Actual Landing Time.</span> This is the time that an aircraft touches down on a runway.</p>
+      <p><span data-k="2">Provided by ATC system or by ACARS</span> from equipped aircraft.</p>
+      <p><span data-k="3">Data is available with an accuracy of +/- 1 minute.</span></p>
+      <p><span data-k="4">The EIBT can be updated according to the ALDT +EXIT.</span></p>
+      <p><span data-k="5">Network Operations is informed when the TTOT changes by more than the agreed TTOT tolerance.</span></p>
+    </div>
+    <svg id="hook-svg" class="abs" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+    <p class="caption" data-step="1">The same {{milestones}} milestones and {{fields}} fields can lead to different design choices</p>
+  </div>
+  <div class="src">EUROCONTROL, Airport CDM Implementation: The Manual, v5.0 (2017), Milestone 6. Examples of research models: Garcia 2014, Weiszer 2015, Zuniga 2024. Sketches are illustrative.</div>
+  <aside class="notes">
+    <p>Airport Collaborative Decision-Making, A-CDM, is how the airport, airlines, ground handlers and air traffic control share one picture of a flight on the ground. Its core is {{milestones}} milestones, from flight plan activation to take-off, and the manual describes each one in prose.</p>
+    <p>Here is milestone six, Landed. If you want to write software on top of A-CDM, an optimiser, a simulator, an analytics pipeline, you first need a class model: what classes exist, what they hold, what they do. So someone reads this paragraph and draws. Actual Landing Time becomes a class. Accuracy of plus or minus one minute becomes an attribute. "EIBT can be updated from ALDT plus EXIT" becomes an operation. And then the judgment calls start: does every time carry an accuracy, or just this one?</p>
+    <p>[click] The same prose can lead teams to different choices about what becomes a class, an attribute or an operation.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s-gap" data-section="A Why" data-t="60">
+  <div class="kicker">The gap</div>
+  <h1 class="claim">Standards define the data. The rules stay in the manual's prose.</h1>
+  <div class="body row" style="gap:64px">
+    <div class="col grow gapcol" data-step="1">
+      <div class="lab">Data standards</div>
+      <p class="big-txt">FIXM, AIRM, AIDX and the A-CDM extension to FIXM define what is exchanged</p>
+      <div class="ddict mono"><div><b>ALDT</b>Actual Landing Time</div><div><b>EIBT</b>Estimated In-Block Time</div><div><b>EXIT</b>Estimated Taxi-In Time</div></div>
+    </div>
+    <div class="col grow gapcol" data-step="2">
+      <div class="lab">The manual</div>
+      <p class="quoteline">“The EIBT can be updated according to the ALDT +EXIT.”</p>
+      <div class="arrowdown">↓</div>
+      <div class="op mono">calculateEIBT(aldt: ALDT, exit: EXIT)</div>
+      <p class="big-txt">An operation for a rule stated in the manual</p>
+    </div>
+  </div>
+  <p class="band" data-step="3">Prior LLM studies use classroom exercises, requirements or contracts, and leave operations unscored</p>
+  <div class="src">AIRM; FIXM; AIDX; A-CDM extension to FIXM (2014). Câmara 2023; De Bari 2024; Chen 2023; Giannouris 2025; Talukder 2026.</div>
+  <aside class="notes">
+    <p>Doesn't such a model exist already? [click] The ATM community has built shared information models over years of committee work: FIXM for flight data, AIRM as the reference vocabulary, AIDX for airport-airline messaging, and even an A-CDM extension to FIXM. They define the data A-CDM exchanges.</p>
+    <p>[click] The manual also says how to update EIBT. A developer can express that rule as an operation with typed inputs.</p>
+    <p>[click] Prior language model studies use classroom exercises, requirements or contracts. They compare against a reference model or use model graders. The work reviewed in our paper leaves operations unscored.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s-questions" data-section="A Why" data-t="60">
+  <div class="kicker">This paper</div>
+  <h1 class="claim">Three questions</h1>
+  <div class="body col" style="gap:30px">
+    <div class="defs row">
+      <div class="def panel"><div class="lab">Implementable class model</div><p>Classes with typed attributes, operations that carry the manual's rules, and inheritance, so a developer could write the code</p></div>
+      <div class="def panel"><div class="lab">Scaffold</div><p>Short instructions given to the agent, every line traced to a published convention or a domain expert</p></div>
+    </div>
+    <ol class="qs">
+      <li data-step="1"><span class="qn">1</span>Can one agent derive an implementable A-CDM class model from the manual?</li>
+      <li data-step="2"><span class="qn">2</span>How do the scaffold and steps compare with splitting the work across agents?</li>
+      <li data-step="3"><span class="qn">3</span>Can a language model grade the result in place of a person?</li>
+    </ol>
+  </div>
+  <aside class="notes">
+    <p>Two terms first. An implementable class model means typed attributes, operations that carry the rules, and inheritance: enough that a developer could write the code. A scaffold is the short set of instructions we give the agent, and every line of it traces to a published convention or to a domain expert. Nothing in it is AI-generated.</p>
+    <p>[click] Question one: can a single agent derive that model from the manual? [click] Question two: what happens when we remove the scaffold and steps, or split the work across several agents? [click] And question three: can a language model grade the result in place of a person?</p>
+  </aside>
+</section>
+
+<!-- ===================== B. HOW (4:00) ===================== -->
+<section class="slide" id="s-build" data-section="B How" data-t="90">
+  <div class="kicker">The framework</div>
+  <h1 class="claim">One agent models the milestone tables in <em>{{minutes:single:median}} minutes</em></h1>
+  <div class="body">
+    <div class="prose panel" id="build-prose">
+      <div class="prose-h">Milestone 6 · Landed</div>
+      <p><span data-k="1">ALDT - Actual Landing Time.</span> This is the time that an aircraft touches down on a runway.</p>
+      <p><span data-k="2">Provided by ATC system or by ACARS</span> from equipped aircraft.</p>
+      <p><span data-k="3">Data is available with an accuracy of +/- 1 minute.</span></p>
+      <p><span data-k="4">The EIBT can be updated according to the ALDT +EXIT.</span></p>
+      <p><span data-k="5">Network Operations is informed when the TTOT changes by more than the agreed TTOT tolerance.</span></p>
+    </div>
+    <svg id="build-svg" class="abs" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+  </div>
+  <div class="src" id="build-src"></div>
+  <aside class="notes">
+    <p>This example starts from the same paragraph. The input is the manual's {{milestones}} milestone tables, about {{docwords}} words, and the scaffold. The pipeline renders the resulting JSON as a diagram, a code skeleton and a viewer.</p>
+    <p>[click] "Actual Landing Time" becomes a class, ALDT, and the agent makes it a subclass of TimeQuantity. [click] The source, ATC or ACARS, becomes the originator. [click] Plus or minus one minute becomes accuracy, declared once on TimeQuantity and inherited by every time in the model, not copied onto each. [click] The EIBT rule becomes an operation on the Landed milestone, with typed parameters. [click] And the notification to Network Operations becomes another operation.</p>
+    <p>[click] This is one complete model. In every evaluated run the generated Python skeleton imported and instantiated every class. The single agent took a median of {{minutes:single:median}} minutes at US${{cost:single:median}} list price.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s-setup" data-section="B How" data-t="75">
+  <div class="kicker">The experiment</div>
+  <h1 class="claim">Same instructions, given to one agent or split across six</h1>
+  <div class="body">
+    <svg id="setup-svg" class="abs" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+  </div>
+  <div class="src">Jacobson 1992; Larman 2004; Fowler 2004. Pipeline after MetaGPT, NOMAD, Self-Refine. claude-sonnet-5.</div>
+  <aside class="notes">
+    <p>The scaffold is short, and most of it has nothing to do with A-CDM: the software purpose, and the modelling conventions of Jacobson, Larman and Fowler. The rest is what a domain expert would restate for any document: six packages, four placement rules, and two facts about how the manual is laid out.</p>
+    <p>[click] Then we give exactly the same instructions to two configurations. Six agents in sequence, the way recent multi-agent papers do it: an analyst, then one agent per element type, then a reviewer. Or one agent that works through the same six roles as steps.</p>
+    <p>[click] A third configuration gives one agent high effort, matching the pipeline's median output tokens. [click] The probe removes both the scaffold and the steps. We ran each scaffolded configuration {{runs:per}} times and the probe {{runs:probe}} times.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s-grade" data-section="B How" data-t="75">
+  <div class="kicker">The evaluation</div>
+  <h1 class="claim">We grade sampled claims and elements against the manual</h1>
+  <div class="body">
+    <svg id="grade-svg" class="abs" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+  </div>
+  <div class="src">Recall sample items c109, c014, c149 and c053, from the runs shown; both researchers graded each alike.</div>
+  <aside class="notes">
+    <p>There's no reference model to compare against, so we grade against the document, in both directions.</p>
+    <p>[click] Recall asks: of everything the manual states, how much does the model hold? For that we needed a list of what the manual states. Claude Opus proposed claims sentence by sentence; the two researchers accepted, corrected or rejected every one and added {{added}} it missed. {{inv:active}} claims, frozen before any grading.</p>
+    <p>[click] A claim gets one when the model captures it structurally, half when it only describes or partly captures it, and zero when it misses it. The sequence claim asks whether the flight is placed into the sequence. One model supplies the operation. The other records only the resulting status. For ASAT, one model supplies a class and the other names ASAT only in a description.</p>
+    <p>[click] Precision runs the other way: is each element of the model supported by the manual? [click] Two researchers graded blind to which configuration produced the model, and two language models graded the same items, so we can compare them.</p>
+  </aside>
+</section>
+
+<!-- ===================== C. FINDINGS (6:00) ===================== -->
+<section class="slide" id="s-hold" data-section="C Findings" data-t="75">
+  <div class="kicker">Finding 1</div>
+  <h1 class="claim">Scaffolded models hold <em>nine in ten</em> claims and nine in ten elements have support</h1>
+  <div class="body">
+    <svg id="hold-svg" class="abs" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+  </div>
+  <div class="src">The line marks the mean of both researchers’ grades per item. The box shows the middle half of bootstrap means. Whiskers mark the 95% interval.</div>
+  <aside class="notes">
+    <p>So, question one. Graded by the two researchers, the three scaffolded configurations reach a recall of {{recall:researchers:scaffolded:min}} to {{recall:researchers:scaffolded:max}} and a precision of {{precision:researchers:scaffolded:min}} to {{precision:researchers:scaffolded:max}}. Inheritance is used, and almost every time is a proper class with its history.</p>
+    <p>Each plot averages the two researchers' grades per item. The line shows the mean, the box the middle half of bootstrap means, and the whiskers the 95% interval.</p>
+    <p>[click] Across all configurations, classes scored higher on recall than members. Two recurring misses concerned who supplies a time and what a partner does. These examples describe those facts in prose, which earns half credit.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s-scaffold" data-section="C Findings" data-t="75">
+  <div class="kicker">Finding 2</div>
+  <h1 class="claim">Without scaffold and steps, recall falls by <em>{{diff:recall:scaffolded-noscaffold:B}}</em> to <em>{{diff:recall:scaffolded-noscaffold:A}}</em></h1>
+  <div class="body">
+    <svg id="scaf-svg" class="abs" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+  </div>
+  <div class="src">Recall drops for both researchers against the pooled scaffolded conditions. Medians use {{runs:per}} runs per condition and {{runs:probe}} for the probe.</div>
+  <aside class="notes">
+    <p>Removing the scaffold and the step-by-step instructions together lowers recall by {{diff:recall:scaffolded-noscaffold:B}} to {{diff:recall:scaffolded-noscaffold:A}}, depending on the researcher. The probe tests the combined removal.</p>
+    <p>[click] Precision held up. The probe had {{classes:noscaffold:median}} classes and {{ops:noscaffold:median}} operations, against {{classes:single:median}} and {{ops:single:median}} for one scaffolded agent. [click] In the probe example, landing time is a DateTime. The scaffolded example uses an ALDT class that keeps its source, accuracy and update history.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s-race" data-section="C Findings" data-t="105">
+  <div class="kicker">Finding 3</div>
+  <h1 class="claim">Six agents cost <em>{{costratio:multi:single}}×</em> as much for no significant gain</h1>
+  <div class="body">
+    <canvas class="abs" id="cv-race" width="1920" height="1080"></canvas>
+    <div class="lane-l" style="top:262px">Six agents in sequence<span>{{minutes:multi:median}} min · US${{cost:multi:median}} per run</span></div>
+    <div class="lane-l" style="top:586px">One agent, same instructions<span>{{minutes:single:median}} min · US${{cost:single:median}} per run</span></div>
+    <div class="board panel swap" data-step="2" data-until="2">
+      <table>
+        <tr><th></th><th>Six agents</th><th>One agent</th></tr>
+        <tr><td>Recall</td><td>{{recall:R:multi}}</td><td>{{recall:R:single}}</td></tr>
+        <tr><td>Precision</td><td>{{precision:R:multi}}</td><td>{{precision:R:single}}</td></tr>
+      </table>
+      <p class="ns">Mean of the two researchers. No difference is significant for any grader. The largest observed gap is {{gap:scaffolded:max}}. The samples have {{detect:power}} power for a gap of {{detect}}.</p>
+    </div>
+    <div class="conds panel" data-step="3">
+      <div class="lab">When several agents can help</div>
+      <ul class="clean">
+        <li><span class="cross">✕</span><span>The {{docwords}}-word milestone section fits one context</span></li>
+        <li><span class="cross">✕</span><span>The six steps run in sequence</span></li>
+        <li><span class="cross">✕</span><span>The single agent gets the same role instructions as ordered steps</span></li>
+      </ul>
+    </div>
+    <div class="quote racequote swap" data-step="2" data-until="2">“…with each handoff degrading fidelity”<cite>Sarkis, “Building agents: When to fold subagents into your main agent loop”, Anthropic blog, Oct 2026</cite></div>
+    <div class="quote racequote" data-step="3">“Outside these situations, the coordination costs typically exceed the benefits.”<cite>Phillips, “Building multi-agent systems: when and how to use them”, Anthropic blog, Jan 2026</cite></div>
+  </div>
+  <aside class="notes">
+    <p>Question two, second half. [click: the race runs] Pekora is the pipeline. She carries the model down a line of six agents and waits while each one works, and every agent adds to her bill. Marine is the single agent with the same instructions. Marine is done in {{minutes:single:median}} minutes for US${{cost:single:median}}, and Pekora panics, still mid-line. She takes {{minutes:multi:median}} minutes and US${{cost:multi:median}}, {{costratio:multi:single}} times as much.</p>
+    <p>At the attribute station, the pipeline puts accuracy on the time classes before it sees their inheritance. In one run the reviewer leaves {{accuracycopies}} subclass declarations alongside the one on TimeQuantity. NOMAD reported the same kind of redundancy.</p>
+    <p>[click] We found no significant difference on recall or precision. The largest observed gap was {{gap:scaffolded:max}}. The study had {{detect:power}} power to detect a gap of {{detect}}.</p>
+    <p>[click] Anthropic's guidance discusses protected contexts, parallel tasks and specialisation. The milestone section fits in one context, the steps are sequential, and one agent receives the same specialist instructions. Splitting the work adds handoffs without changing those conditions.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s-graders" data-section="C Findings" data-t="90">
+  <div class="kicker">Finding 4</div>
+  <h1 class="claim">Model graders give full marks to claims both researchers marked down</h1>
+  <div class="body">
+    <svg id="grd-svg" class="abs" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+  </div>
+  <div class="src">Recall items both researchers graded 0.5 or 0. Graders: claude-opus-5 and claude-sonnet-5. Cost at list price.</div>
+  <aside class="notes">
+    <p>Question three. On {{jointdown:recall:n}} recall items, both researchers agreed the claim was only described or missing. [click] Claude Opus gave {{jointdown:recall:opusfull}} of them full marks; Claude Sonnet {{jointdown:recall:sonnetfull}}. Typically the model grader assembles the claim from nearby elements: it sees the status literal SEQUENCED and decides the flight is introduced into the pre-departure sequence.</p>
+    <p>[click] Pool the scaffolded configurations and model graders stay close to the researchers. On the probe, where recall is lowest, the model graders score {{gen:recall:noscaffold:min}} to {{gen:recall:noscaffold:max}} higher.</p>
+    <p>[click] They are cheap: all {{items:all}} items for US${{judgecost:total}} in {{judgeminutes:total}} minutes, against {{hours:min}} to {{hours:max}} hours per researcher per metric. So use them to screen everything, and have a person grade a sample, especially of recall.</p>
+  </aside>
+</section>
+
+<!-- ===================== D. SO WHAT (1:35) ===================== -->
+<section class="slide" id="s-engineer" data-section="D So what" data-t="60">
+  <div class="kicker">What changes</div>
+  <h1 class="claim">The engineer's job moves from drawing the model to reviewing it</h1>
+  <div class="body row" style="gap:56px;align-items:center">
+    <svg id="eng-svg" viewBox="0 0 760 560" width="760" height="560" style="flex:none"></svg>
+    <ul class="clean big-list">
+      <li data-step="1"><b>{{minutes:single:median}} min, US${{cost:single:median}}</b>, the viewer links model elements to their milestone text</li>
+      <li data-step="2">About <b>{{oneinseven}}</b> falls short of full marks</li>
+      <li data-step="2"><b>For missing claims</b>, check data sources and partner actions</li>
+      <li data-step="3">The recall interval still allows a pipeline gain of <b>{{gainbound:multi}}</b></li>
+    </ul>
+  </div>
+  <aside class="notes">
+    <p>So what changes for someone building A-CDM software? [click] Instead of drawing some {{classes:single:median}} classes from prose, you start from a model that took {{minutes:single:median}} minutes and US${{cost:single:median}}, where every element points back to the milestone text that grounds it.</p>
+    <p>[click] You still review it: the researchers didn't give full marks to about one element in seven. And we can tell you where to look first: where data comes from, and what partners do.</p>
+    <p>[click] The study uses one document and one model family. The interval still allows a recall gain of {{gainbound:multi}} for the pipeline. Given the extra cost and the observed redeclarations, one agent is a practical starting point for documents like this.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s-close" data-section="D So what" data-t="35" data-title="Scaffold first">
+  <canvas class="full" id="cv-close" width="1920" height="1080"></canvas>
+  <div class="kicker">Take-away</div>
+  <div class="close-h">Scaffold first.<br>One agent.<br>A person grades a sample.</div>
+  <p class="close-rel" data-step="1">Code, paper, slides, grades and generated models. Original code is MIT. Original data is CC BY 4.0.</p>
+  <a class="close-link" data-step="1" href="https://github.com/darrylteo/acdm-uml-agents"><svg class="gh" viewBox="0 0 16 16" width="60" height="60" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>github.com/darrylteo/acdm-uml-agents</span></a>
+  <div class="close-q" data-step="1">Thank you · Questions</div>
+  <div class="src" data-step="1">Supported by the National Research Foundation, Singapore and the Civil Aviation Authority of Singapore through the Aviation Transformation Programme.</div>
+  <aside class="notes">
+    <p>Here the scaffold and steps improved recall. One agent was a practical starting point, and a sample checked by people exposed where model graders gave extra credit.</p>
+    <p>[click] The repository brings together the paper, slides, code, grades and generated models. Thank you. I'm happy to take questions.</p>
+  </aside>
+</section>

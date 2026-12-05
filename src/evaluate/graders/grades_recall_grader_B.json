@@ -1,0 +1,1007 @@
+{
+ "grader": "grader_B",
+ "task": "recall",
+ "seed": 0,
+ "grades": {
+  "c001": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 1046
+  },
+  "c002": {
+   "credit": 1,
+   "note": "",
+   "seconds": 27
+  },
+  "c003": {
+   "credit": 1,
+   "note": "",
+   "seconds": 13
+  },
+  "c004": {
+   "credit": 1,
+   "note": "",
+   "seconds": 55
+  },
+  "c005": {
+   "credit": 1,
+   "note": "",
+   "seconds": 30
+  },
+  "c006": {
+   "credit": 1,
+   "note": "",
+   "seconds": 95
+  },
+  "c007": {
+   "credit": 1,
+   "note": "",
+   "seconds": 19
+  },
+  "c008": {
+   "credit": 1,
+   "note": "",
+   "seconds": 7
+  },
+  "c009": {
+   "credit": 1,
+   "note": "",
+   "seconds": 108
+  },
+  "c010": {
+   "credit": 1,
+   "note": "",
+   "seconds": 28
+  },
+  "c011": {
+   "credit": 0,
+   "note": "",
+   "seconds": 92
+  },
+  "c012": {
+   "credit": 1,
+   "note": "",
+   "seconds": 128
+  },
+  "c013": {
+   "credit": 1,
+   "note": "",
+   "seconds": 21
+  },
+  "c014": {
+   "credit": 0,
+   "note": "",
+   "seconds": 115
+  },
+  "c015": {
+   "credit": 1,
+   "note": "",
+   "seconds": 10
+  },
+  "c016": {
+   "credit": 1,
+   "note": "",
+   "seconds": 19
+  },
+  "c017": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 185
+  },
+  "c018": {
+   "credit": 1,
+   "note": "",
+   "seconds": 465
+  },
+  "c019": {
+   "credit": 1,
+   "note": "",
+   "seconds": 56
+  },
+  "c020": {
+   "credit": 1,
+   "note": "",
+   "seconds": 16
+  },
+  "c021": {
+   "credit": 1,
+   "note": "",
+   "seconds": 25
+  },
+  "c022": {
+   "credit": 1,
+   "note": "",
+   "seconds": 9
+  },
+  "c023": {
+   "credit": 1,
+   "note": "",
+   "seconds": 7
+  },
+  "c024": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 133
+  },
+  "c025": {
+   "credit": 1,
+   "note": "",
+   "seconds": 73
+  },
+  "c026": {
+   "credit": 1,
+   "note": "",
+   "seconds": 19
+  },
+  "c027": {
+   "credit": 1,
+   "note": "",
+   "seconds": 69
+  },
+  "c028": {
+   "credit": 1,
+   "note": "",
+   "seconds": 14
+  },
+  "c029": {
+   "credit": 1,
+   "note": "",
+   "seconds": 16
+  },
+  "c030": {
+   "credit": 1,
+   "note": "",
+   "seconds": 76
+  },
+  "c031": {
+   "credit": 1,
+   "note": "",
+   "seconds": 22
+  },
+  "c032": {
+   "credit": 1,
+   "note": "",
+   "seconds": 14
+  },
+  "c033": {
+   "credit": 1,
+   "note": "",
+   "seconds": 13
+  },
+  "c034": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 79
+  },
+  "c035": {
+   "credit": 1,
+   "note": "",
+   "seconds": 23
+  },
+  "c036": {
+   "credit": 1,
+   "note": "",
+   "seconds": 29
+  },
+  "c037": {
+   "credit": 1,
+   "note": "",
+   "seconds": 11
+  },
+  "c038": {
+   "credit": 1,
+   "note": "",
+   "seconds": 11
+  },
+  "c039": {
+   "credit": 1,
+   "note": "",
+   "seconds": 125
+  },
+  "c040": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 37
+  },
+  "c041": {
+   "credit": 1,
+   "note": "",
+   "seconds": 9
+  },
+  "c042": {
+   "credit": 1,
+   "note": "",
+   "seconds": 14
+  },
+  "c043": {
+   "credit": 1,
+   "note": "",
+   "seconds": 15
+  },
+  "c044": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 41
+  },
+  "c045": {
+   "credit": 1,
+   "note": "",
+   "seconds": 14
+  },
+  "c046": {
+   "credit": 1,
+   "note": "",
+   "seconds": 154
+  },
+  "c047": {
+   "credit": 1,
+   "note": "",
+   "seconds": 109
+  },
+  "c048": {
+   "credit": 1,
+   "note": "",
+   "seconds": 7
+  },
+  "c049": {
+   "credit": 1,
+   "note": "",
+   "seconds": 7
+  },
+  "c050": {
+   "credit": 1,
+   "note": "",
+   "seconds": 52
+  },
+  "c051": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 71
+  },
+  "c052": {
+   "credit": 1,
+   "note": "",
+   "seconds": 11
+  },
+  "c053": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 219
+  },
+  "c054": {
+   "credit": 1,
+   "note": "",
+   "seconds": 14
+  },
+  "c055": {
+   "credit": 1,
+   "note": "",
+   "seconds": 22
+  },
+  "c056": {
+   "credit": 1,
+   "note": "",
+   "seconds": 9
+  },
+  "c057": {
+   "credit": 1,
+   "note": "",
+   "seconds": 20
+  },
+  "c058": {
+   "credit": 1,
+   "note": "",
+   "seconds": 18
+  },
+  "c059": {
+   "credit": 1,
+   "note": "",
+   "seconds": 7
+  },
+  "c060": {
+   "credit": 1,
+   "note": "",
+   "seconds": 18
+  },
+  "c061": {
+   "credit": 1,
+   "note": "",
+   "seconds": 42
+  },
+  "c062": {
+   "credit": 1,
+   "note": "",
+   "seconds": 675
+  },
+  "c063": {
+   "credit": 1,
+   "note": "",
+   "seconds": 14
+  },
+  "c064": {
+   "credit": 1,
+   "note": "",
+   "seconds": 12
+  },
+  "c065": {
+   "credit": 1,
+   "note": "",
+   "seconds": 19
+  },
+  "c066": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 59
+  },
+  "c067": {
+   "credit": 1,
+   "note": "",
+   "seconds": 13
+  },
+  "c068": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 64
+  },
+  "c069": {
+   "credit": 1,
+   "note": "",
+   "seconds": 35
+  },
+  "c070": {
+   "credit": 1,
+   "note": "",
+   "seconds": 35
+  },
+  "c071": {
+   "credit": 1,
+   "note": "",
+   "seconds": 24
+  },
+  "c072": {
+   "credit": 0,
+   "note": "",
+   "seconds": 135
+  },
+  "c073": {
+   "credit": 1,
+   "note": "",
+   "seconds": 63
+  },
+  "c074": {
+   "credit": 1,
+   "note": "",
+   "seconds": 17
+  },
+  "c075": {
+   "credit": 1,
+   "note": "",
+   "seconds": 55
+  },
+  "c076": {
+   "credit": 1,
+   "note": "",
+   "seconds": 24
+  },
+  "c077": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 160
+  },
+  "c078": {
+   "credit": 1,
+   "note": "",
+   "seconds": 62
+  },
+  "c079": {
+   "credit": 1,
+   "note": "",
+   "seconds": 111
+  },
+  "c080": {
+   "credit": 1,
+   "note": "",
+   "seconds": 9
+  },
+  "c081": {
+   "credit": 1,
+   "note": "",
+   "seconds": 17
+  },
+  "c082": {
+   "credit": 1,
+   "note": "",
+   "seconds": 75
+  },
+  "c083": {
+   "credit": 1,
+   "note": "",
+   "seconds": 17
+  },
+  "c084": {
+   "credit": 1,
+   "note": "",
+   "seconds": 32
+  },
+  "c085": {
+   "credit": 1,
+   "note": "",
+   "seconds": 8
+  },
+  "c086": {
+   "credit": 1,
+   "note": "",
+   "seconds": 43
+  },
+  "c087": {
+   "credit": 1,
+   "note": "",
+   "seconds": 132
+  },
+  "c088": {
+   "credit": 1,
+   "note": "",
+   "seconds": 13
+  },
+  "c089": {
+   "credit": 1,
+   "note": "",
+   "seconds": 24
+  },
+  "c090": {
+   "credit": 1,
+   "note": "",
+   "seconds": 299
+  },
+  "c091": {
+   "credit": 1,
+   "note": "",
+   "seconds": 7
+  },
+  "c092": {
+   "credit": 1,
+   "note": "",
+   "seconds": 7
+  },
+  "c093": {
+   "credit": 1,
+   "note": "",
+   "seconds": 35
+  },
+  "c094": {
+   "credit": 1,
+   "note": "",
+   "seconds": 19
+  },
+  "c095": {
+   "credit": 1,
+   "note": "",
+   "seconds": 7
+  },
+  "c096": {
+   "credit": 0,
+   "note": "",
+   "seconds": 74
+  },
+  "c097": {
+   "credit": 1,
+   "note": "",
+   "seconds": 20
+  },
+  "c098": {
+   "credit": 1,
+   "note": "",
+   "seconds": 11
+  },
+  "c099": {
+   "credit": 1,
+   "note": "",
+   "seconds": 54
+  },
+  "c100": {
+   "credit": 0,
+   "note": "",
+   "seconds": 33
+  },
+  "c101": {
+   "credit": 1,
+   "note": "",
+   "seconds": 14
+  },
+  "c102": {
+   "credit": 1,
+   "note": "",
+   "seconds": 12
+  },
+  "c103": {
+   "credit": 1,
+   "note": "",
+   "seconds": 6
+  },
+  "c104": {
+   "credit": 1,
+   "note": "",
+   "seconds": 37
+  },
+  "c105": {
+   "credit": 1,
+   "note": "",
+   "seconds": 34
+  },
+  "c106": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 39
+  },
+  "c107": {
+   "credit": 1,
+   "note": "",
+   "seconds": 11
+  },
+  "c108": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 66
+  },
+  "c109": {
+   "credit": 1,
+   "note": "",
+   "seconds": 12
+  },
+  "c110": {
+   "credit": 1,
+   "note": "",
+   "seconds": 11
+  },
+  "c111": {
+   "credit": 1,
+   "note": "",
+   "seconds": 102
+  },
+  "c112": {
+   "credit": 1,
+   "note": "",
+   "seconds": 10
+  },
+  "c113": {
+   "credit": 1,
+   "note": "",
+   "seconds": 9
+  },
+  "c114": {
+   "credit": 1,
+   "note": "",
+   "seconds": 9
+  },
+  "c115": {
+   "credit": 1,
+   "note": "",
+   "seconds": 7
+  },
+  "c116": {
+   "credit": 1,
+   "note": "",
+   "seconds": 9
+  },
+  "c117": {
+   "credit": 1,
+   "note": "",
+   "seconds": 36
+  },
+  "c118": {
+   "credit": 1,
+   "note": "",
+   "seconds": 4362
+  },
+  "c119": {
+   "credit": 1,
+   "note": "",
+   "seconds": 8
+  },
+  "c120": {
+   "credit": 1,
+   "note": "",
+   "seconds": 8
+  },
+  "c121": {
+   "credit": 1,
+   "note": "",
+   "seconds": 16
+  },
+  "c122": {
+   "credit": 1,
+   "note": "",
+   "seconds": 20
+  },
+  "c123": {
+   "credit": 1,
+   "note": "",
+   "seconds": 52
+  },
+  "c124": {
+   "credit": 0,
+   "note": "",
+   "seconds": 125
+  },
+  "c125": {
+   "credit": 1,
+   "note": "",
+   "seconds": 56
+  },
+  "c126": {
+   "credit": 1,
+   "note": "",
+   "seconds": 9
+  },
+  "c127": {
+   "credit": 1,
+   "note": "",
+   "seconds": 127
+  },
+  "c128": {
+   "credit": 1,
+   "note": "",
+   "seconds": 4
+  },
+  "c129": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 75
+  },
+  "c130": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 209
+  },
+  "c131": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 928
+  },
+  "c132": {
+   "credit": 1,
+   "note": "",
+   "seconds": 9
+  },
+  "c133": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 52
+  },
+  "c134": {
+   "credit": 1,
+   "note": "",
+   "seconds": 42
+  },
+  "c135": {
+   "credit": 1,
+   "note": "",
+   "seconds": 40
+  },
+  "c136": {
+   "credit": 1,
+   "note": "",
+   "seconds": 25
+  },
+  "c137": {
+   "credit": 1,
+   "note": "",
+   "seconds": 5
+  },
+  "c138": {
+   "credit": 1,
+   "note": "",
+   "seconds": 10
+  },
+  "c139": {
+   "credit": 1,
+   "note": "",
+   "seconds": 9
+  },
+  "c140": {
+   "credit": 1,
+   "note": "",
+   "seconds": 25
+  },
+  "c141": {
+   "credit": 1,
+   "note": "",
+   "seconds": 86
+  },
+  "c142": {
+   "credit": 1,
+   "note": "",
+   "seconds": 7
+  },
+  "c143": {
+   "credit": 1,
+   "note": "",
+   "seconds": 6
+  },
+  "c144": {
+   "credit": 1,
+   "note": "",
+   "seconds": 4
+  },
+  "c145": {
+   "credit": 1,
+   "note": "",
+   "seconds": 4
+  },
+  "c146": {
+   "credit": 1,
+   "note": "",
+   "seconds": 9
+  },
+  "c147": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 40
+  },
+  "c148": {
+   "credit": 1,
+   "note": "",
+   "seconds": 104
+  },
+  "c149": {
+   "credit": 1,
+   "note": "",
+   "seconds": 4
+  },
+  "c150": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 62
+  },
+  "c151": {
+   "credit": 1,
+   "note": "",
+   "seconds": 310
+  },
+  "c152": {
+   "credit": 1,
+   "note": "",
+   "seconds": 19
+  },
+  "c153": {
+   "credit": 1,
+   "note": "",
+   "seconds": 13
+  },
+  "c154": {
+   "credit": 1,
+   "note": "",
+   "seconds": 23
+  },
+  "c155": {
+   "credit": 1,
+   "note": "",
+   "seconds": 77
+  },
+  "c156": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 638
+  },
+  "c157": {
+   "credit": 1,
+   "note": "",
+   "seconds": 35
+  },
+  "c158": {
+   "credit": 1,
+   "note": "",
+   "seconds": 10
+  },
+  "c159": {
+   "credit": 1,
+   "note": "",
+   "seconds": 9
+  },
+  "c160": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 68
+  },
+  "c161": {
+   "credit": 1,
+   "note": "",
+   "seconds": 33
+  },
+  "c162": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 52
+  },
+  "c163": {
+   "credit": 1,
+   "note": "",
+   "seconds": 10
+  },
+  "c164": {
+   "credit": 1,
+   "note": "",
+   "seconds": 23
+  },
+  "c165": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 37
+  },
+  "c166": {
+   "credit": 1,
+   "note": "",
+   "seconds": 195
+  },
+  "c167": {
+   "credit": 1,
+   "note": "",
+   "seconds": 13
+  },
+  "c168": {
+   "credit": 1,
+   "note": "",
+   "seconds": 8
+  },
+  "c169": {
+   "credit": 1,
+   "note": "",
+   "seconds": 163
+  },
+  "c170": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 331
+  },
+  "c171": {
+   "credit": 1,
+   "note": "",
+   "seconds": 8
+  },
+  "c172": {
+   "credit": 1,
+   "note": "",
+   "seconds": 2
+  },
+  "c173": {
+   "credit": 1,
+   "note": "",
+   "seconds": 4
+  },
+  "c174": {
+   "credit": 1,
+   "note": "",
+   "seconds": 12
+  },
+  "c175": {
+   "credit": 1,
+   "note": "",
+   "seconds": 501
+  },
+  "c176": {
+   "credit": 1,
+   "note": "",
+   "seconds": 8
+  },
+  "c177": {
+   "credit": 1,
+   "note": "",
+   "seconds": 5
+  },
+  "c178": {
+   "credit": 0,
+   "note": "",
+   "seconds": 53
+  },
+  "c179": {
+   "credit": 1,
+   "note": "",
+   "seconds": 7
+  },
+  "c180": {
+   "credit": 1,
+   "note": "",
+   "seconds": 8
+  },
+  "c181": {
+   "credit": 1,
+   "note": "",
+   "seconds": 12
+  },
+  "c182": {
+   "credit": 1,
+   "note": "",
+   "seconds": 8
+  },
+  "c183": {
+   "credit": 1,
+   "note": "",
+   "seconds": 3
+  },
+  "c184": {
+   "credit": 1,
+   "note": "",
+   "seconds": 14
+  },
+  "c185": {
+   "credit": 1,
+   "note": "",
+   "seconds": 4
+  },
+  "c186": {
+   "credit": 1,
+   "note": "",
+   "seconds": 8
+  },
+  "c187": {
+   "credit": 1,
+   "note": "",
+   "seconds": 23
+  },
+  "c188": {
+   "credit": 1,
+   "note": "",
+   "seconds": 6
+  },
+  "c189": {
+   "credit": 1,
+   "note": "",
+   "seconds": 13
+  },
+  "c190": {
+   "credit": 1,
+   "note": "",
+   "seconds": 17
+  },
+  "c191": {
+   "credit": 1,
+   "note": "",
+   "seconds": 58
+  },
+  "c192": {
+   "credit": 1,
+   "note": "",
+   "seconds": 4
+  },
+  "c193": {
+   "credit": 0,
+   "note": "",
+   "seconds": 91
+  },
+  "c194": {
+   "credit": 0.5,
+   "note": "",
+   "seconds": 52
+  },
+  "c195": {
+   "credit": 1,
+   "note": "",
+   "seconds": 56
+  },
+  "c196": {
+   "credit": 1,
+   "note": "",
+   "seconds": 4
+  },
+  "c197": {
+   "credit": 1,
+   "note": "",
+   "seconds": 19
+  },
+  "c198": {
+   "credit": 1,
+   "note": "",
+   "seconds": 5
+  },
+  "c199": {
+   "credit": 1,
+   "note": "",
+   "seconds": 7
+  },
+  "c200": {
+   "credit": 0,
+   "note": "",
+   "seconds": 98
+  }
+ }
+}

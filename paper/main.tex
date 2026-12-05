@@ -1,0 +1,1509 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.multipart,calc}
+% UML class-box helpers for Fig. 2: stereotype and name header, member list.
+\newcommand{\st}[1]{{\fontencoding{T1}\selectfont\guillemotleft}#1{\fontencoding{T1}\selectfont\guillemotright}}
+\newcommand{\hd}[2]{\begin{tabular}{@{}c@{}}\st{#1}\\\textbf{#2}\end{tabular}}
+\newcommand{\mb}[1]{\begin{tabular}{@{}l@{}}#1\end{tabular}}
+\usepackage[hidelinks]{hyperref}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+% Every number in the text and tables comes from src/evaluate/paper_numbers.py.
+% --- BEGIN inlined numbers.tex (written by src/evaluate/paper_numbers.py; do not edit by hand) ---
+% Written by src/evaluate/paper_numbers.py; do not edit by hand.
+\makeatletter
+\newcommand{\pn}[1]{\@ifundefined{pn@#1}{\textbf{\textcolor{red}{??#1}}}{\@nameuse{pn@#1}}}
+\@namedef{pn@S1:multi}{0.67 [0.44, 0.75]}
+\@namedef{pn@S1:multi:max}{0.75}
+\@namedef{pn@S1:multi:median}{0.67}
+\@namedef{pn@S1:multi:min}{0.44}
+\@namedef{pn@S1:noscaffold}{--}
+\@namedef{pn@S1:single}{0.75 [0.73, 0.81]}
+\@namedef{pn@S1:single:max}{0.81}
+\@namedef{pn@S1:single:median}{0.75}
+\@namedef{pn@S1:single:min}{0.73}
+\@namedef{pn@S1:singlehigh}{0.79 [0.69, 0.86]}
+\@namedef{pn@S1:singlehigh:max}{0.86}
+\@namedef{pn@S1:singlehigh:median}{0.79}
+\@namedef{pn@S1:singlehigh:min}{0.69}
+\@namedef{pn@S2:multi}{0 [0, 15]}
+\@namedef{pn@S2:multi:max}{15}
+\@namedef{pn@S2:multi:median}{0}
+\@namedef{pn@S2:multi:min}{0}
+\@namedef{pn@S2:noscaffold}{0 [0, 0]}
+\@namedef{pn@S2:noscaffold:max}{0}
+\@namedef{pn@S2:noscaffold:median}{0}
+\@namedef{pn@S2:noscaffold:min}{0}
+\@namedef{pn@S2:single}{0 [0, 0]}
+\@namedef{pn@S2:single:max}{0}
+\@namedef{pn@S2:single:median}{0}
+\@namedef{pn@S2:single:min}{0}
+\@namedef{pn@S2:singlehigh}{0 [0, 0]}
+\@namedef{pn@S2:singlehigh:max}{0}
+\@namedef{pn@S2:singlehigh:median}{0}
+\@namedef{pn@S2:singlehigh:min}{0}
+\@namedef{pn@S2runs:multi}{1}
+\@namedef{pn@S2runs:noscaffold}{0}
+\@namedef{pn@S2runs:single}{0}
+\@namedef{pn@S2runs:singlehigh}{0}
+\@namedef{pn@S3:multi}{0 [0, 2]}
+\@namedef{pn@S3:multi:max}{2}
+\@namedef{pn@S3:multi:median}{0}
+\@namedef{pn@S3:multi:min}{0}
+\@namedef{pn@S3:noscaffold}{23 [22, 24]}
+\@namedef{pn@S3:noscaffold:max}{24}
+\@namedef{pn@S3:noscaffold:median}{23}
+\@namedef{pn@S3:noscaffold:min}{22}
+\@namedef{pn@S3:scaffolded:max}{3}
+\@namedef{pn@S3:single}{1 [0, 3]}
+\@namedef{pn@S3:single:max}{3}
+\@namedef{pn@S3:single:median}{1}
+\@namedef{pn@S3:single:min}{0}
+\@namedef{pn@S3:singlehigh}{1 [0, 3]}
+\@namedef{pn@S3:singlehigh:max}{3}
+\@namedef{pn@S3:singlehigh:median}{1}
+\@namedef{pn@S3:singlehigh:min}{0}
+\@namedef{pn@S4:multi}{0.90 [0.50, 1.00]}
+\@namedef{pn@S4:multi:max}{1.00}
+\@namedef{pn@S4:multi:median}{0.90}
+\@namedef{pn@S4:multi:min}{0.50}
+\@namedef{pn@S4:noscaffold}{--}
+\@namedef{pn@S4:single}{1.00 [1.00, 1.00]}
+\@namedef{pn@S4:single:max}{1.00}
+\@namedef{pn@S4:single:median}{1.00}
+\@namedef{pn@S4:single:min}{1.00}
+\@namedef{pn@S4:singlehigh}{1.00 [0.07, 1.00]}
+\@namedef{pn@S4:singlehigh:max}{1.00}
+\@namedef{pn@S4:singlehigh:median}{1.00}
+\@namedef{pn@S4:singlehigh:min}{0.07}
+\@namedef{pn@S5:multi}{0.68 [0.07, 1.00]}
+\@namedef{pn@S5:multi:max}{1.00}
+\@namedef{pn@S5:multi:median}{0.68}
+\@namedef{pn@S5:multi:min}{0.07}
+\@namedef{pn@S5:noscaffold}{--}
+\@namedef{pn@S5:single}{1.00 [0.33, 1.00]}
+\@namedef{pn@S5:single:max}{1.00}
+\@namedef{pn@S5:single:median}{1.00}
+\@namedef{pn@S5:single:min}{0.33}
+\@namedef{pn@S5:singlehigh}{0.31 [0.00, 0.91]}
+\@namedef{pn@S5:singlehigh:max}{0.91}
+\@namedef{pn@S5:singlehigh:median}{0.31}
+\@namedef{pn@S5:singlehigh:min}{0.00}
+\@namedef{pn@actwo:precision:A-B}{0.84}
+\@namedef{pn@actwo:precision:A-B:attribute}{0.78}
+\@namedef{pn@actwo:precision:A-B:attribute:ci}{[0.65, 0.88]}
+\@namedef{pn@actwo:precision:A-B:ci}{[0.78, 0.89]}
+\@namedef{pn@actwo:precision:A-B:class}{0.92}
+\@namedef{pn@actwo:precision:A-B:class:ci}{[0.84, 0.98]}
+\@namedef{pn@actwo:precision:A-B:enumeration}{0.88}
+\@namedef{pn@actwo:precision:A-B:enumeration:ci}{[0.54, 1.00]}
+\@namedef{pn@actwo:precision:A-B:multi}{0.83}
+\@namedef{pn@actwo:precision:A-B:multi:ci}{[0.71, 0.92]}
+\@namedef{pn@actwo:precision:A-B:noscaffold}{0.88}
+\@namedef{pn@actwo:precision:A-B:noscaffold:ci}{[0.74, 0.98]}
+\@namedef{pn@actwo:precision:A-B:operation}{0.90}
+\@namedef{pn@actwo:precision:A-B:operation:ci}{[0.77, 0.98]}
+\@namedef{pn@actwo:precision:A-B:relationship}{0.79}
+\@namedef{pn@actwo:precision:A-B:relationship:ci}{[0.65, 0.91]}
+\@namedef{pn@actwo:precision:A-B:single}{0.88}
+\@namedef{pn@actwo:precision:A-B:single:ci}{[0.78, 0.96]}
+\@namedef{pn@actwo:precision:A-B:singlehigh}{0.77}
+\@namedef{pn@actwo:precision:A-B:singlehigh:ci}{[0.62, 0.88]}
+\@namedef{pn@actwo:precision:A-opus}{0.91}
+\@namedef{pn@actwo:precision:A-opus:attribute}{0.84}
+\@namedef{pn@actwo:precision:A-opus:attribute:ci}{[0.73, 0.91]}
+\@namedef{pn@actwo:precision:A-opus:ci}{[0.87, 0.94]}
+\@namedef{pn@actwo:precision:A-opus:class}{0.98}
+\@namedef{pn@actwo:precision:A-opus:class:ci}{[0.95, 1.00]}
+\@namedef{pn@actwo:precision:A-opus:enumeration}{0.88}
+\@namedef{pn@actwo:precision:A-opus:enumeration:ci}{[0.54, 1.00]}
+\@namedef{pn@actwo:precision:A-opus:multi}{0.90}
+\@namedef{pn@actwo:precision:A-opus:multi:ci}{[0.82, 0.96]}
+\@namedef{pn@actwo:precision:A-opus:noscaffold}{0.88}
+\@namedef{pn@actwo:precision:A-opus:noscaffold:ci}{[0.73, 0.98]}
+\@namedef{pn@actwo:precision:A-opus:operation}{0.99}
+\@namedef{pn@actwo:precision:A-opus:operation:ci}{[0.95, 1.00]}
+\@namedef{pn@actwo:precision:A-opus:relationship}{0.91}
+\@namedef{pn@actwo:precision:A-opus:relationship:ci}{[0.83, 0.96]}
+\@namedef{pn@actwo:precision:A-opus:single}{0.95}
+\@namedef{pn@actwo:precision:A-opus:single:ci}{[0.89, 0.99]}
+\@namedef{pn@actwo:precision:A-opus:singlehigh}{0.91}
+\@namedef{pn@actwo:precision:A-opus:singlehigh:ci}{[0.84, 0.96]}
+\@namedef{pn@actwo:precision:A-sonnet}{0.91}
+\@namedef{pn@actwo:precision:A-sonnet:attribute}{0.85}
+\@namedef{pn@actwo:precision:A-sonnet:attribute:ci}{[0.74, 0.92]}
+\@namedef{pn@actwo:precision:A-sonnet:ci}{[0.87, 0.95]}
+\@namedef{pn@actwo:precision:A-sonnet:class}{0.97}
+\@namedef{pn@actwo:precision:A-sonnet:class:ci}{[0.92, 1.00]}
+\@namedef{pn@actwo:precision:A-sonnet:enumeration}{0.88}
+\@namedef{pn@actwo:precision:A-sonnet:enumeration:ci}{[0.54, 1.00]}
+\@namedef{pn@actwo:precision:A-sonnet:multi}{0.88}
+\@namedef{pn@actwo:precision:A-sonnet:multi:ci}{[0.79, 0.95]}
+\@namedef{pn@actwo:precision:A-sonnet:noscaffold}{0.86}
+\@namedef{pn@actwo:precision:A-sonnet:noscaffold:ci}{[0.68, 0.97]}
+\@namedef{pn@actwo:precision:A-sonnet:operation}{0.99}
+\@namedef{pn@actwo:precision:A-sonnet:operation:ci}{[0.95, 1.00]}
+\@namedef{pn@actwo:precision:A-sonnet:relationship}{0.89}
+\@namedef{pn@actwo:precision:A-sonnet:relationship:ci}{[0.79, 0.96]}
+\@namedef{pn@actwo:precision:A-sonnet:single}{0.95}
+\@namedef{pn@actwo:precision:A-sonnet:single:ci}{[0.90, 0.99]}
+\@namedef{pn@actwo:precision:A-sonnet:singlehigh}{0.92}
+\@namedef{pn@actwo:precision:A-sonnet:singlehigh:ci}{[0.85, 0.98]}
+\@namedef{pn@actwo:precision:B-opus}{0.89}
+\@namedef{pn@actwo:precision:B-opus:attribute}{0.88}
+\@namedef{pn@actwo:precision:B-opus:attribute:ci}{[0.80, 0.94]}
+\@namedef{pn@actwo:precision:B-opus:ci}{[0.85, 0.93]}
+\@namedef{pn@actwo:precision:B-opus:class}{0.91}
+\@namedef{pn@actwo:precision:B-opus:class:ci}{[0.81, 0.97]}
+\@namedef{pn@actwo:precision:B-opus:enumeration}{1.00}
+\@namedef{pn@actwo:precision:B-opus:enumeration:ci}{[1.00, 1.00]}
+\@namedef{pn@actwo:precision:B-opus:multi}{0.90}
+\@namedef{pn@actwo:precision:B-opus:multi:ci}{[0.84, 0.96]}
+\@namedef{pn@actwo:precision:B-opus:noscaffold}{0.91}
+\@namedef{pn@actwo:precision:B-opus:noscaffold:ci}{[0.81, 0.98]}
+\@namedef{pn@actwo:precision:B-opus:operation}{0.89}
+\@namedef{pn@actwo:precision:B-opus:operation:ci}{[0.76, 0.97]}
+\@namedef{pn@actwo:precision:B-opus:relationship}{0.88}
+\@namedef{pn@actwo:precision:B-opus:relationship:ci}{[0.78, 0.96]}
+\@namedef{pn@actwo:precision:B-opus:single}{0.92}
+\@namedef{pn@actwo:precision:B-opus:single:ci}{[0.84, 0.98]}
+\@namedef{pn@actwo:precision:B-opus:singlehigh}{0.83}
+\@namedef{pn@actwo:precision:B-opus:singlehigh:ci}{[0.73, 0.91]}
+\@namedef{pn@actwo:precision:B-sonnet}{0.87}
+\@namedef{pn@actwo:precision:B-sonnet:attribute}{0.86}
+\@namedef{pn@actwo:precision:B-sonnet:attribute:ci}{[0.78, 0.92]}
+\@namedef{pn@actwo:precision:B-sonnet:ci}{[0.82, 0.91]}
+\@namedef{pn@actwo:precision:B-sonnet:class}{0.92}
+\@namedef{pn@actwo:precision:B-sonnet:class:ci}{[0.83, 0.99]}
+\@namedef{pn@actwo:precision:B-sonnet:enumeration}{1.00}
+\@namedef{pn@actwo:precision:B-sonnet:enumeration:ci}{[1.00, 1.00]}
+\@namedef{pn@actwo:precision:B-sonnet:multi}{0.89}
+\@namedef{pn@actwo:precision:B-sonnet:multi:ci}{[0.81, 0.94]}
+\@namedef{pn@actwo:precision:B-sonnet:noscaffold}{0.89}
+\@namedef{pn@actwo:precision:B-sonnet:noscaffold:ci}{[0.76, 0.97]}
+\@namedef{pn@actwo:precision:B-sonnet:operation}{0.89}
+\@namedef{pn@actwo:precision:B-sonnet:operation:ci}{[0.76, 0.97]}
+\@namedef{pn@actwo:precision:B-sonnet:relationship}{0.80}
+\@namedef{pn@actwo:precision:B-sonnet:relationship:ci}{[0.66, 0.91]}
+\@namedef{pn@actwo:precision:B-sonnet:single}{0.89}
+\@namedef{pn@actwo:precision:B-sonnet:single:ci}{[0.78, 0.96]}
+\@namedef{pn@actwo:precision:B-sonnet:singlehigh}{0.82}
+\@namedef{pn@actwo:precision:B-sonnet:singlehigh:ci}{[0.70, 0.91]}
+\@namedef{pn@actwo:precision:opus-sonnet}{0.97}
+\@namedef{pn@actwo:precision:opus-sonnet:attribute}{0.97}
+\@namedef{pn@actwo:precision:opus-sonnet:attribute:ci}{[0.93, 0.99]}
+\@namedef{pn@actwo:precision:opus-sonnet:ci}{[0.95, 0.99]}
+\@namedef{pn@actwo:precision:opus-sonnet:class}{0.99}
+\@namedef{pn@actwo:precision:opus-sonnet:class:ci}{[0.95, 1.00]}
+\@namedef{pn@actwo:precision:opus-sonnet:enumeration}{1.00}
+\@namedef{pn@actwo:precision:opus-sonnet:enumeration:ci}{[1.00, 1.00]}
+\@namedef{pn@actwo:precision:opus-sonnet:multi}{0.95}
+\@namedef{pn@actwo:precision:opus-sonnet:multi:ci}{[0.90, 0.99]}
+\@namedef{pn@actwo:precision:opus-sonnet:noscaffold}{0.98}
+\@namedef{pn@actwo:precision:opus-sonnet:noscaffold:ci}{[0.95, 1.00]}
+\@namedef{pn@actwo:precision:opus-sonnet:operation}{1.00}
+\@namedef{pn@actwo:precision:opus-sonnet:operation:ci}{[1.00, 1.00]}
+\@namedef{pn@actwo:precision:opus-sonnet:relationship}{0.94}
+\@namedef{pn@actwo:precision:opus-sonnet:relationship:ci}{[0.88, 0.99]}
+\@namedef{pn@actwo:precision:opus-sonnet:single}{0.97}
+\@namedef{pn@actwo:precision:opus-sonnet:single:ci}{[0.92, 1.00]}
+\@namedef{pn@actwo:precision:opus-sonnet:singlehigh}{0.99}
+\@namedef{pn@actwo:precision:opus-sonnet:singlehigh:ci}{[0.97, 1.00]}
+\@namedef{pn@actwo:recall:A-B}{0.92}
+\@namedef{pn@actwo:recall:A-B:attribute}{0.88}
+\@namedef{pn@actwo:recall:A-B:attribute:ci}{[0.75, 0.97]}
+\@namedef{pn@actwo:recall:A-B:ci}{[0.87, 0.95]}
+\@namedef{pn@actwo:recall:A-B:class}{0.96}
+\@namedef{pn@actwo:recall:A-B:class:ci}{[0.89, 1.00]}
+\@namedef{pn@actwo:recall:A-B:enumeration}{1.00}
+\@namedef{pn@actwo:recall:A-B:enumeration:ci}{[1.00, 1.00]}
+\@namedef{pn@actwo:recall:A-B:multi}{0.92}
+\@namedef{pn@actwo:recall:A-B:multi:ci}{[0.86, 0.97]}
+\@namedef{pn@actwo:recall:A-B:noscaffold}{0.70}
+\@namedef{pn@actwo:recall:A-B:noscaffold:ci}{[0.50, 0.88]}
+\@namedef{pn@actwo:recall:A-B:operation}{0.91}
+\@namedef{pn@actwo:recall:A-B:operation:ci}{[0.85, 0.96]}
+\@namedef{pn@actwo:recall:A-B:relationship}{0.91}
+\@namedef{pn@actwo:recall:A-B:relationship:ci}{[0.78, 1.00]}
+\@namedef{pn@actwo:recall:A-B:single}{0.95}
+\@namedef{pn@actwo:recall:A-B:single:ci}{[0.89, 0.99]}
+\@namedef{pn@actwo:recall:A-B:singlehigh}{0.97}
+\@namedef{pn@actwo:recall:A-B:singlehigh:ci}{[0.91, 1.00]}
+\@namedef{pn@actwo:recall:A-opus}{0.85}
+\@namedef{pn@actwo:recall:A-opus:attribute}{0.88}
+\@namedef{pn@actwo:recall:A-opus:attribute:ci}{[0.77, 0.96]}
+\@namedef{pn@actwo:recall:A-opus:ci}{[0.79, 0.90]}
+\@namedef{pn@actwo:recall:A-opus:class}{0.94}
+\@namedef{pn@actwo:recall:A-opus:class:ci}{[0.85, 1.00]}
+\@namedef{pn@actwo:recall:A-opus:enumeration}{1.00}
+\@namedef{pn@actwo:recall:A-opus:enumeration:ci}{[1.00, 1.00]}
+\@namedef{pn@actwo:recall:A-opus:multi}{0.88}
+\@namedef{pn@actwo:recall:A-opus:multi:ci}{[0.80, 0.94]}
+\@namedef{pn@actwo:recall:A-opus:noscaffold}{0.63}
+\@namedef{pn@actwo:recall:A-opus:noscaffold:ci}{[0.42, 0.80]}
+\@namedef{pn@actwo:recall:A-opus:operation}{0.82}
+\@namedef{pn@actwo:recall:A-opus:operation:ci}{[0.74, 0.89]}
+\@namedef{pn@actwo:recall:A-opus:relationship}{0.76}
+\@namedef{pn@actwo:recall:A-opus:relationship:ci}{[0.58, 0.90]}
+\@namedef{pn@actwo:recall:A-opus:single}{0.88}
+\@namedef{pn@actwo:recall:A-opus:single:ci}{[0.77, 0.96]}
+\@namedef{pn@actwo:recall:A-opus:singlehigh}{0.90}
+\@namedef{pn@actwo:recall:A-opus:singlehigh:ci}{[0.82, 0.96]}
+\@namedef{pn@actwo:recall:A-sonnet}{0.85}
+\@namedef{pn@actwo:recall:A-sonnet:attribute}{0.82}
+\@namedef{pn@actwo:recall:A-sonnet:attribute:ci}{[0.67, 0.93]}
+\@namedef{pn@actwo:recall:A-sonnet:ci}{[0.80, 0.90]}
+\@namedef{pn@actwo:recall:A-sonnet:class}{0.94}
+\@namedef{pn@actwo:recall:A-sonnet:class:ci}{[0.88, 1.00]}
+\@namedef{pn@actwo:recall:A-sonnet:enumeration}{1.00}
+\@namedef{pn@actwo:recall:A-sonnet:enumeration:ci}{[1.00, 1.00]}
+\@namedef{pn@actwo:recall:A-sonnet:multi}{0.90}
+\@namedef{pn@actwo:recall:A-sonnet:multi:ci}{[0.82, 0.96]}
+\@namedef{pn@actwo:recall:A-sonnet:noscaffold}{0.62}
+\@namedef{pn@actwo:recall:A-sonnet:noscaffold:ci}{[0.40, 0.81]}
+\@namedef{pn@actwo:recall:A-sonnet:operation}{0.84}
+\@namedef{pn@actwo:recall:A-sonnet:operation:ci}{[0.76, 0.91]}
+\@namedef{pn@actwo:recall:A-sonnet:relationship}{0.79}
+\@namedef{pn@actwo:recall:A-sonnet:relationship:ci}{[0.60, 0.92]}
+\@namedef{pn@actwo:recall:A-sonnet:single}{0.88}
+\@namedef{pn@actwo:recall:A-sonnet:single:ci}{[0.78, 0.96]}
+\@namedef{pn@actwo:recall:A-sonnet:singlehigh}{0.90}
+\@namedef{pn@actwo:recall:A-sonnet:singlehigh:ci}{[0.82, 0.96]}
+\@namedef{pn@actwo:recall:B-opus}{0.84}
+\@namedef{pn@actwo:recall:B-opus:attribute}{0.80}
+\@namedef{pn@actwo:recall:B-opus:attribute:ci}{[0.65, 0.91]}
+\@namedef{pn@actwo:recall:B-opus:ci}{[0.78, 0.89]}
+\@namedef{pn@actwo:recall:B-opus:class}{0.90}
+\@namedef{pn@actwo:recall:B-opus:class:ci}{[0.77, 0.98]}
+\@namedef{pn@actwo:recall:B-opus:enumeration}{1.00}
+\@namedef{pn@actwo:recall:B-opus:enumeration:ci}{[1.00, 1.00]}
+\@namedef{pn@actwo:recall:B-opus:multi}{0.87}
+\@namedef{pn@actwo:recall:B-opus:multi:ci}{[0.78, 0.94]}
+\@namedef{pn@actwo:recall:B-opus:noscaffold}{0.58}
+\@namedef{pn@actwo:recall:B-opus:noscaffold:ci}{[0.32, 0.80]}
+\@namedef{pn@actwo:recall:B-opus:operation}{0.84}
+\@namedef{pn@actwo:recall:B-opus:operation:ci}{[0.76, 0.91]}
+\@namedef{pn@actwo:recall:B-opus:relationship}{0.75}
+\@namedef{pn@actwo:recall:B-opus:relationship:ci}{[0.50, 0.90]}
+\@namedef{pn@actwo:recall:B-opus:single}{0.88}
+\@namedef{pn@actwo:recall:B-opus:single:ci}{[0.77, 0.96]}
+\@namedef{pn@actwo:recall:B-opus:singlehigh}{0.89}
+\@namedef{pn@actwo:recall:B-opus:singlehigh:ci}{[0.80, 0.95]}
+\@namedef{pn@actwo:recall:B-sonnet}{0.83}
+\@namedef{pn@actwo:recall:B-sonnet:attribute}{0.77}
+\@namedef{pn@actwo:recall:B-sonnet:attribute:ci}{[0.61, 0.89]}
+\@namedef{pn@actwo:recall:B-sonnet:ci}{[0.77, 0.88]}
+\@namedef{pn@actwo:recall:B-sonnet:class}{0.90}
+\@namedef{pn@actwo:recall:B-sonnet:class:ci}{[0.78, 0.98]}
+\@namedef{pn@actwo:recall:B-sonnet:enumeration}{1.00}
+\@namedef{pn@actwo:recall:B-sonnet:enumeration:ci}{[1.00, 1.00]}
+\@namedef{pn@actwo:recall:B-sonnet:multi}{0.89}
+\@namedef{pn@actwo:recall:B-sonnet:multi:ci}{[0.80, 0.95]}
+\@namedef{pn@actwo:recall:B-sonnet:noscaffold}{0.62}
+\@namedef{pn@actwo:recall:B-sonnet:noscaffold:ci}{[0.36, 0.82]}
+\@namedef{pn@actwo:recall:B-sonnet:operation}{0.85}
+\@namedef{pn@actwo:recall:B-sonnet:operation:ci}{[0.76, 0.92]}
+\@namedef{pn@actwo:recall:B-sonnet:relationship}{0.71}
+\@namedef{pn@actwo:recall:B-sonnet:relationship:ci}{[0.47, 0.88]}
+\@namedef{pn@actwo:recall:B-sonnet:single}{0.86}
+\@namedef{pn@actwo:recall:B-sonnet:single:ci}{[0.74, 0.94]}
+\@namedef{pn@actwo:recall:B-sonnet:singlehigh}{0.86}
+\@namedef{pn@actwo:recall:B-sonnet:singlehigh:ci}{[0.77, 0.94]}
+\@namedef{pn@actwo:recall:opus-sonnet}{0.92}
+\@namedef{pn@actwo:recall:opus-sonnet:attribute}{0.84}
+\@namedef{pn@actwo:recall:opus-sonnet:attribute:ci}{[0.68, 0.95]}
+\@namedef{pn@actwo:recall:opus-sonnet:ci}{[0.88, 0.95]}
+\@namedef{pn@actwo:recall:opus-sonnet:class}{1.00}
+\@namedef{pn@actwo:recall:opus-sonnet:class:ci}{[1.00, 1.00]}
+\@namedef{pn@actwo:recall:opus-sonnet:enumeration}{1.00}
+\@namedef{pn@actwo:recall:opus-sonnet:enumeration:ci}{[1.00, 1.00]}
+\@namedef{pn@actwo:recall:opus-sonnet:multi}{0.93}
+\@namedef{pn@actwo:recall:opus-sonnet:multi:ci}{[0.86, 0.99]}
+\@namedef{pn@actwo:recall:opus-sonnet:noscaffold}{0.82}
+\@namedef{pn@actwo:recall:opus-sonnet:noscaffold:ci}{[0.64, 0.94]}
+\@namedef{pn@actwo:recall:opus-sonnet:operation}{0.90}
+\@namedef{pn@actwo:recall:opus-sonnet:operation:ci}{[0.83, 0.95]}
+\@namedef{pn@actwo:recall:opus-sonnet:relationship}{0.97}
+\@namedef{pn@actwo:recall:opus-sonnet:relationship:ci}{[0.90, 1.00]}
+\@namedef{pn@actwo:recall:opus-sonnet:single}{0.90}
+\@namedef{pn@actwo:recall:opus-sonnet:single:ci}{[0.81, 0.97]}
+\@namedef{pn@actwo:recall:opus-sonnet:singlehigh}{0.98}
+\@namedef{pn@actwo:recall:opus-sonnet:singlehigh:ci}{[0.94, 1.00]}
+\@namedef{pn@agree:precision:A-B}{0.80}
+\@namedef{pn@agree:precision:A-B:attribute}{0.76}
+\@namedef{pn@agree:precision:A-B:class}{0.86}
+\@namedef{pn@agree:precision:A-B:enumeration}{0.80}
+\@namedef{pn@agree:precision:A-B:multi}{0.78}
+\@namedef{pn@agree:precision:A-B:noscaffold}{0.88}
+\@namedef{pn@agree:precision:A-B:operation}{0.89}
+\@namedef{pn@agree:precision:A-B:relationship}{0.73}
+\@namedef{pn@agree:precision:A-B:single}{0.84}
+\@namedef{pn@agree:precision:A-B:singlehigh}{0.72}
+\@namedef{pn@agree:precision:A-opus}{0.87}
+\@namedef{pn@agree:precision:A-opus:attribute}{0.80}
+\@namedef{pn@agree:precision:A-opus:class}{0.97}
+\@namedef{pn@agree:precision:A-opus:enumeration}{0.80}
+\@namedef{pn@agree:precision:A-opus:multi}{0.85}
+\@namedef{pn@agree:precision:A-opus:noscaffold}{0.88}
+\@namedef{pn@agree:precision:A-opus:operation}{0.97}
+\@namedef{pn@agree:precision:A-opus:relationship}{0.84}
+\@namedef{pn@agree:precision:A-opus:single}{0.90}
+\@namedef{pn@agree:precision:A-opus:singlehigh}{0.86}
+\@namedef{pn@agree:precision:A-sonnet}{0.87}
+\@namedef{pn@agree:precision:A-sonnet:attribute}{0.82}
+\@namedef{pn@agree:precision:A-sonnet:class}{0.95}
+\@namedef{pn@agree:precision:A-sonnet:enumeration}{0.80}
+\@namedef{pn@agree:precision:A-sonnet:multi}{0.83}
+\@namedef{pn@agree:precision:A-sonnet:noscaffold}{0.84}
+\@namedef{pn@agree:precision:A-sonnet:operation}{0.97}
+\@namedef{pn@agree:precision:A-sonnet:relationship}{0.82}
+\@namedef{pn@agree:precision:A-sonnet:single}{0.92}
+\@namedef{pn@agree:precision:A-sonnet:singlehigh}{0.88}
+\@namedef{pn@agree:precision:B-opus}{0.83}
+\@namedef{pn@agree:precision:B-opus:attribute}{0.81}
+\@namedef{pn@agree:precision:B-opus:class}{0.84}
+\@namedef{pn@agree:precision:B-opus:enumeration}{1.00}
+\@namedef{pn@agree:precision:B-opus:multi}{0.83}
+\@namedef{pn@agree:precision:B-opus:noscaffold}{0.88}
+\@namedef{pn@agree:precision:B-opus:operation}{0.86}
+\@namedef{pn@agree:precision:B-opus:relationship}{0.84}
+\@namedef{pn@agree:precision:B-opus:single}{0.90}
+\@namedef{pn@agree:precision:B-opus:singlehigh}{0.75}
+\@namedef{pn@agree:precision:B-sonnet}{0.81}
+\@namedef{pn@agree:precision:B-sonnet:attribute}{0.78}
+\@namedef{pn@agree:precision:B-sonnet:class}{0.86}
+\@namedef{pn@agree:precision:B-sonnet:enumeration}{1.00}
+\@namedef{pn@agree:precision:B-sonnet:multi}{0.82}
+\@namedef{pn@agree:precision:B-sonnet:noscaffold}{0.84}
+\@namedef{pn@agree:precision:B-sonnet:operation}{0.86}
+\@namedef{pn@agree:precision:B-sonnet:relationship}{0.73}
+\@namedef{pn@agree:precision:B-sonnet:single}{0.84}
+\@namedef{pn@agree:precision:B-sonnet:singlehigh}{0.74}
+\@namedef{pn@agree:precision:max}{0.95}
+\@namedef{pn@agree:precision:min}{0.80}
+\@namedef{pn@agree:precision:opus-sonnet}{0.95}
+\@namedef{pn@agree:precision:opus-sonnet:attribute}{0.95}
+\@namedef{pn@agree:precision:opus-sonnet:class}{0.97}
+\@namedef{pn@agree:precision:opus-sonnet:enumeration}{1.00}
+\@namedef{pn@agree:precision:opus-sonnet:multi}{0.92}
+\@namedef{pn@agree:precision:opus-sonnet:noscaffold}{0.97}
+\@namedef{pn@agree:precision:opus-sonnet:operation}{1.00}
+\@namedef{pn@agree:precision:opus-sonnet:relationship}{0.89}
+\@namedef{pn@agree:precision:opus-sonnet:single}{0.94}
+\@namedef{pn@agree:precision:opus-sonnet:singlehigh}{0.98}
+\@namedef{pn@agree:recall:A-B}{0.89}
+\@namedef{pn@agree:recall:A-B:attribute}{0.85}
+\@namedef{pn@agree:recall:A-B:class}{0.93}
+\@namedef{pn@agree:recall:A-B:enumeration}{1.00}
+\@namedef{pn@agree:recall:A-B:multi}{0.88}
+\@namedef{pn@agree:recall:A-B:noscaffold}{0.71}
+\@namedef{pn@agree:recall:A-B:operation}{0.88}
+\@namedef{pn@agree:recall:A-B:relationship}{0.88}
+\@namedef{pn@agree:recall:A-B:single}{0.92}
+\@namedef{pn@agree:recall:A-B:singlehigh}{0.96}
+\@namedef{pn@agree:recall:A-opus}{0.79}
+\@namedef{pn@agree:recall:A-opus:attribute}{0.83}
+\@namedef{pn@agree:recall:A-opus:class}{0.90}
+\@namedef{pn@agree:recall:A-opus:enumeration}{1.00}
+\@namedef{pn@agree:recall:A-opus:multi}{0.81}
+\@namedef{pn@agree:recall:A-opus:noscaffold}{0.60}
+\@namedef{pn@agree:recall:A-opus:operation}{0.76}
+\@namedef{pn@agree:recall:A-opus:relationship}{0.67}
+\@namedef{pn@agree:recall:A-opus:single}{0.85}
+\@namedef{pn@agree:recall:A-opus:singlehigh}{0.83}
+\@namedef{pn@agree:recall:A-sonnet}{0.81}
+\@namedef{pn@agree:recall:A-sonnet:attribute}{0.78}
+\@namedef{pn@agree:recall:A-sonnet:class}{0.90}
+\@namedef{pn@agree:recall:A-sonnet:enumeration}{1.00}
+\@namedef{pn@agree:recall:A-sonnet:multi}{0.85}
+\@namedef{pn@agree:recall:A-sonnet:noscaffold}{0.63}
+\@namedef{pn@agree:recall:A-sonnet:operation}{0.80}
+\@namedef{pn@agree:recall:A-sonnet:relationship}{0.71}
+\@namedef{pn@agree:recall:A-sonnet:single}{0.85}
+\@namedef{pn@agree:recall:A-sonnet:singlehigh}{0.83}
+\@namedef{pn@agree:recall:B-opus}{0.79}
+\@namedef{pn@agree:recall:B-opus:attribute}{0.73}
+\@namedef{pn@agree:recall:B-opus:class}{0.86}
+\@namedef{pn@agree:recall:B-opus:enumeration}{1.00}
+\@namedef{pn@agree:recall:B-opus:multi}{0.81}
+\@namedef{pn@agree:recall:B-opus:noscaffold}{0.60}
+\@namedef{pn@agree:recall:B-opus:operation}{0.80}
+\@namedef{pn@agree:recall:B-opus:relationship}{0.67}
+\@namedef{pn@agree:recall:B-opus:single}{0.85}
+\@namedef{pn@agree:recall:B-opus:singlehigh}{0.81}
+\@namedef{pn@agree:recall:B-sonnet}{0.78}
+\@namedef{pn@agree:recall:B-sonnet:attribute}{0.68}
+\@namedef{pn@agree:recall:B-sonnet:class}{0.86}
+\@namedef{pn@agree:recall:B-sonnet:enumeration}{1.00}
+\@namedef{pn@agree:recall:B-sonnet:multi}{0.83}
+\@namedef{pn@agree:recall:B-sonnet:noscaffold}{0.63}
+\@namedef{pn@agree:recall:B-sonnet:operation}{0.82}
+\@namedef{pn@agree:recall:B-sonnet:relationship}{0.62}
+\@namedef{pn@agree:recall:B-sonnet:single}{0.81}
+\@namedef{pn@agree:recall:B-sonnet:singlehigh}{0.79}
+\@namedef{pn@agree:recall:max}{0.90}
+\@namedef{pn@agree:recall:min}{0.78}
+\@namedef{pn@agree:recall:opus-sonnet}{0.90}
+\@namedef{pn@agree:recall:opus-sonnet:attribute}{0.83}
+\@namedef{pn@agree:recall:opus-sonnet:class}{1.00}
+\@namedef{pn@agree:recall:opus-sonnet:enumeration}{1.00}
+\@namedef{pn@agree:recall:opus-sonnet:multi}{0.92}
+\@namedef{pn@agree:recall:opus-sonnet:noscaffold}{0.80}
+\@namedef{pn@agree:recall:opus-sonnet:operation}{0.87}
+\@namedef{pn@agree:recall:opus-sonnet:relationship}{0.96}
+\@namedef{pn@agree:recall:opus-sonnet:single}{0.87}
+\@namedef{pn@agree:recall:opus-sonnet:singlehigh}{0.96}
+\@namedef{pn@agreediff:precision:max}{-0.03}
+\@namedef{pn@agreediff:precision:min}{-0.08}
+\@namedef{pn@agreediff:recall:max}{0.08}
+\@namedef{pn@agreediff:recall:min}{0.06}
+\@namedef{pn@attrs:multi}{54 [33, 63]}
+\@namedef{pn@attrs:multi:max}{63}
+\@namedef{pn@attrs:multi:median}{54}
+\@namedef{pn@attrs:multi:min}{33}
+\@namedef{pn@attrs:noscaffold}{55 [45, 57]}
+\@namedef{pn@attrs:noscaffold:max}{57}
+\@namedef{pn@attrs:noscaffold:median}{55}
+\@namedef{pn@attrs:noscaffold:min}{45}
+\@namedef{pn@attrs:single}{37 [23, 49]}
+\@namedef{pn@attrs:single:max}{49}
+\@namedef{pn@attrs:single:median}{37}
+\@namedef{pn@attrs:single:min}{23}
+\@namedef{pn@attrs:singlehigh}{42 [33, 58]}
+\@namedef{pn@attrs:singlehigh:max}{58}
+\@namedef{pn@attrs:singlehigh:median}{42}
+\@namedef{pn@attrs:singlehigh:min}{33}
+\@namedef{pn@bound:scaffoldonly:held}{76}
+\@namedef{pn@bound:scaffoldonly:recall}{0.23}
+\@namedef{pn@classes:multi}{54 [41, 69]}
+\@namedef{pn@classes:multi:max}{69}
+\@namedef{pn@classes:multi:median}{54}
+\@namedef{pn@classes:multi:min}{41}
+\@namedef{pn@classes:noscaffold}{13 [13, 17]}
+\@namedef{pn@classes:noscaffold:max}{17}
+\@namedef{pn@classes:noscaffold:median}{13}
+\@namedef{pn@classes:noscaffold:min}{13}
+\@namedef{pn@classes:single}{49 [38, 65]}
+\@namedef{pn@classes:single:max}{65}
+\@namedef{pn@classes:single:median}{49}
+\@namedef{pn@classes:single:min}{38}
+\@namedef{pn@classes:singlehigh}{54 [51, 57]}
+\@namedef{pn@classes:singlehigh:max}{57}
+\@namedef{pn@classes:singlehigh:median}{54}
+\@namedef{pn@classes:singlehigh:min}{51}
+\@namedef{pn@cost:multi}{1.76 [1.59, 2.25]}
+\@namedef{pn@cost:multi:max}{2.25}
+\@namedef{pn@cost:multi:median}{1.76}
+\@namedef{pn@cost:multi:min}{1.59}
+\@namedef{pn@cost:noscaffold}{0.26 [0.18, 0.27]}
+\@namedef{pn@cost:noscaffold:max}{0.27}
+\@namedef{pn@cost:noscaffold:median}{0.26}
+\@namedef{pn@cost:noscaffold:min}{0.18}
+\@namedef{pn@cost:scaffolded:max}{2.25}
+\@namedef{pn@cost:single}{0.55 [0.34, 0.64]}
+\@namedef{pn@cost:single:max}{0.64}
+\@namedef{pn@cost:single:median}{0.55}
+\@namedef{pn@cost:single:min}{0.34}
+\@namedef{pn@cost:singlehigh}{1.17 [0.60, 1.33]}
+\@namedef{pn@cost:singlehigh:max}{1.33}
+\@namedef{pn@cost:singlehigh:median}{1.17}
+\@namedef{pn@cost:singlehigh:min}{0.60}
+\@namedef{pn@costratio:multi:single}{3.2}
+\@namedef{pn@diff:precision:multi-single:A}{-0.06}
+\@namedef{pn@diff:precision:multi-single:A:ci}{[-0.15, 0.02]}
+\@namedef{pn@diff:precision:multi-single:B}{0.01}
+\@namedef{pn@diff:precision:multi-single:B:ci}{[-0.07, 0.10]}
+\@namedef{pn@diff:precision:multi-single:opus}{-0.02}
+\@namedef{pn@diff:precision:multi-single:opus:ci}{[-0.06, 0.01]}
+\@namedef{pn@diff:precision:multi-single:sonnet}{-0.02}
+\@namedef{pn@diff:precision:multi-single:sonnet:ci}{[-0.07, 0.04]}
+\@namedef{pn@diff:precision:multi-singlehigh:A}{-0.01}
+\@namedef{pn@diff:precision:multi-singlehigh:A:ci}{[-0.11, 0.08]}
+\@namedef{pn@diff:precision:multi-singlehigh:B}{0.04}
+\@namedef{pn@diff:precision:multi-singlehigh:B:ci}{[-0.04, 0.12]}
+\@namedef{pn@diff:precision:multi-singlehigh:opus}{0.00}
+\@namedef{pn@diff:precision:multi-singlehigh:opus:ci}{[-0.05, 0.05]}
+\@namedef{pn@diff:precision:multi-singlehigh:sonnet}{-0.01}
+\@namedef{pn@diff:precision:multi-singlehigh:sonnet:ci}{[-0.07, 0.04]}
+\@namedef{pn@diff:precision:scaffolded-noscaffold:A}{0.01}
+\@namedef{pn@diff:precision:scaffolded-noscaffold:A:ci}{[-0.09, 0.13]}
+\@namedef{pn@diff:precision:scaffolded-noscaffold:B}{-0.01}
+\@namedef{pn@diff:precision:scaffolded-noscaffold:B:ci}{[-0.08, 0.08]}
+\@namedef{pn@diff:precision:scaffolded-noscaffold:opus}{-0.03}
+\@namedef{pn@diff:precision:scaffolded-noscaffold:opus:ci}{[-0.04, -0.01]}
+\@namedef{pn@diff:precision:scaffolded-noscaffold:sonnet}{-0.03}
+\@namedef{pn@diff:precision:scaffolded-noscaffold:sonnet:ci}{[-0.07, 0.01]}
+\@namedef{pn@diff:precision:singlehigh-single:A}{-0.05}
+\@namedef{pn@diff:precision:singlehigh-single:A:ci}{[-0.13, 0.03]}
+\@namedef{pn@diff:precision:singlehigh-single:B}{-0.03}
+\@namedef{pn@diff:precision:singlehigh-single:B:ci}{[-0.12, 0.07]}
+\@namedef{pn@diff:precision:singlehigh-single:opus}{-0.03}
+\@namedef{pn@diff:precision:singlehigh-single:opus:ci}{[-0.06, 0.01]}
+\@namedef{pn@diff:precision:singlehigh-single:sonnet}{-0.00}
+\@namedef{pn@diff:precision:singlehigh-single:sonnet:ci}{[-0.06, 0.05]}
+\@namedef{pn@diff:recall:multi-single:A}{0.02}
+\@namedef{pn@diff:recall:multi-single:A:ci}{[-0.07, 0.11]}
+\@namedef{pn@diff:recall:multi-single:B}{0.03}
+\@namedef{pn@diff:recall:multi-single:B:ci}{[-0.06, 0.12]}
+\@namedef{pn@diff:recall:multi-single:opus}{-0.06}
+\@namedef{pn@diff:recall:multi-single:opus:ci}{[-0.13, 0.00]}
+\@namedef{pn@diff:recall:multi-single:sonnet}{-0.04}
+\@namedef{pn@diff:recall:multi-single:sonnet:ci}{[-0.14, 0.05]}
+\@namedef{pn@diff:recall:multi-singlehigh:A}{-0.02}
+\@namedef{pn@diff:recall:multi-singlehigh:A:ci}{[-0.10, 0.06]}
+\@namedef{pn@diff:recall:multi-singlehigh:B}{-0.02}
+\@namedef{pn@diff:recall:multi-singlehigh:B:ci}{[-0.09, 0.05]}
+\@namedef{pn@diff:recall:multi-singlehigh:opus}{-0.02}
+\@namedef{pn@diff:recall:multi-singlehigh:opus:ci}{[-0.09, 0.05]}
+\@namedef{pn@diff:recall:multi-singlehigh:sonnet}{-0.05}
+\@namedef{pn@diff:recall:multi-singlehigh:sonnet:ci}{[-0.14, 0.04]}
+\@namedef{pn@diff:recall:scaffolded-noscaffold:A}{0.23}
+\@namedef{pn@diff:recall:scaffolded-noscaffold:A:ci}{[0.09, 0.37]}
+\@namedef{pn@diff:recall:scaffolded-noscaffold:B}{0.16}
+\@namedef{pn@diff:recall:scaffolded-noscaffold:B:ci}{[0.05, 0.29]}
+\@namedef{pn@diff:recall:scaffolded-noscaffold:opus}{0.11}
+\@namedef{pn@diff:recall:scaffolded-noscaffold:opus:ci}{[0.01, 0.21]}
+\@namedef{pn@diff:recall:scaffolded-noscaffold:sonnet}{0.05}
+\@namedef{pn@diff:recall:scaffolded-noscaffold:sonnet:ci}{[-0.06, 0.17]}
+\@namedef{pn@diff:recall:singlehigh-single:A}{0.04}
+\@namedef{pn@diff:recall:singlehigh-single:A:ci}{[-0.06, 0.13]}
+\@namedef{pn@diff:recall:singlehigh-single:B}{0.05}
+\@namedef{pn@diff:recall:singlehigh-single:B:ci}{[-0.04, 0.14]}
+\@namedef{pn@diff:recall:singlehigh-single:opus}{-0.04}
+\@namedef{pn@diff:recall:singlehigh-single:opus:ci}{[-0.08, 0.01]}
+\@namedef{pn@diff:recall:singlehigh-single:sonnet}{0.01}
+\@namedef{pn@diff:recall:singlehigh-single:sonnet:ci}{[-0.08, 0.09]}
+\@namedef{pn@down:precision:A}{30}
+\@namedef{pn@down:precision:B}{27}
+\@namedef{pn@down:recall:A}{38}
+\@namedef{pn@down:recall:B}{34}
+\@namedef{pn@gainbound:multi}{0.12}
+\@namedef{pn@gap:scaffolded:max}{0.06}
+\@namedef{pn@gen:precision:noscaffold:max}{$+0.11$}
+\@namedef{pn@gen:precision:noscaffold:min}{$+0.06$}
+\@namedef{pn@gen:precision:scaffolded:max}{$+0.07$}
+\@namedef{pn@gen:precision:scaffolded:min}{$+0.04$}
+\@namedef{pn@gen:recall:noscaffold:max}{$+0.17$}
+\@namedef{pn@gen:recall:noscaffold:min}{$+0.09$}
+\@namedef{pn@gen:recall:scaffolded:max}{$+0.03$}
+\@namedef{pn@gen:recall:scaffolded:min}{$-0.02$}
+\@namedef{pn@hours:max}{6}
+\@namedef{pn@hours:min}{2}
+\@namedef{pn@inv:active}{326}
+\@namedef{pn@inv:attribute}{70}
+\@namedef{pn@inv:class}{60}
+\@namedef{pn@inv:enumeration}{16}
+\@namedef{pn@inv:members}{250}
+\@namedef{pn@inv:operation}{141}
+\@namedef{pn@inv:relationship}{39}
+\@namedef{pn@jointdown:precision:n}{9}
+\@namedef{pn@jointdown:precision:opusfull}{7}
+\@namedef{pn@jointdown:precision:sonnetfull}{6}
+\@namedef{pn@jointdown:recall:n}{28}
+\@namedef{pn@jointdown:recall:noscaffold}{12}
+\@namedef{pn@jointdown:recall:opusfull}{19}
+\@namedef{pn@jointdown:recall:sonnetfull}{14}
+\@namedef{pn@judgecost:total}{12}
+\@namedef{pn@judgeminutes:total}{23}
+\@namedef{pn@kappa:precision:A-B}{0.18}
+\@namedef{pn@kappa:precision:A-B:attribute}{0.25}
+\@namedef{pn@kappa:precision:A-B:class}{0.21}
+\@namedef{pn@kappa:precision:A-B:enumeration}{0.00}
+\@namedef{pn@kappa:precision:A-B:multi}{0.17}
+\@namedef{pn@kappa:precision:A-B:noscaffold}{0.45}
+\@namedef{pn@kappa:precision:A-B:operation}{0.22}
+\@namedef{pn@kappa:precision:A-B:relationship}{-0.02}
+\@namedef{pn@kappa:precision:A-B:single}{0.22}
+\@namedef{pn@kappa:precision:A-B:singlehigh}{0.02}
+\@namedef{pn@kappa:precision:A-opus}{0.34}
+\@namedef{pn@kappa:precision:A-opus:attribute}{0.35}
+\@namedef{pn@kappa:precision:A-opus:class}{0.79}
+\@namedef{pn@kappa:precision:A-opus:enumeration}{0.00}
+\@namedef{pn@kappa:precision:A-opus:multi}{0.40}
+\@namedef{pn@kappa:precision:A-opus:noscaffold}{0.00}
+\@namedef{pn@kappa:precision:A-opus:operation}{0.00}
+\@namedef{pn@kappa:precision:A-opus:relationship}{0.00}
+\@namedef{pn@kappa:precision:A-opus:single}{0.26}
+\@namedef{pn@kappa:precision:A-opus:singlehigh}{0.45}
+\@namedef{pn@kappa:precision:A-sonnet}{0.41}
+\@namedef{pn@kappa:precision:A-sonnet:attribute}{0.45}
+\@namedef{pn@kappa:precision:A-sonnet:class}{0.48}
+\@namedef{pn@kappa:precision:A-sonnet:enumeration}{0.00}
+\@namedef{pn@kappa:precision:A-sonnet:multi}{0.41}
+\@namedef{pn@kappa:precision:A-sonnet:noscaffold}{-0.03}
+\@namedef{pn@kappa:precision:A-sonnet:operation}{0.00}
+\@namedef{pn@kappa:precision:A-sonnet:relationship}{0.23}
+\@namedef{pn@kappa:precision:A-sonnet:single}{0.56}
+\@namedef{pn@kappa:precision:A-sonnet:singlehigh}{0.54}
+\@namedef{pn@kappa:precision:B-opus}{0.04}
+\@namedef{pn@kappa:precision:B-opus:attribute}{0.11}
+\@namedef{pn@kappa:precision:B-opus:class}{-0.08}
+\@namedef{pn@kappa:precision:B-opus:enumeration}{1.00}
+\@namedef{pn@kappa:precision:B-opus:multi}{0.09}
+\@namedef{pn@kappa:precision:B-opus:noscaffold}{0.00}
+\@namedef{pn@kappa:precision:B-opus:operation}{0.00}
+\@namedef{pn@kappa:precision:B-opus:relationship}{0.00}
+\@namedef{pn@kappa:precision:B-opus:single}{0.20}
+\@namedef{pn@kappa:precision:B-opus:singlehigh}{-0.10}
+\@namedef{pn@kappa:precision:B-sonnet}{0.03}
+\@namedef{pn@kappa:precision:B-sonnet:attribute}{0.14}
+\@namedef{pn@kappa:precision:B-sonnet:class}{-0.05}
+\@namedef{pn@kappa:precision:B-sonnet:enumeration}{1.00}
+\@namedef{pn@kappa:precision:B-sonnet:multi}{0.16}
+\@namedef{pn@kappa:precision:B-sonnet:noscaffold}{-0.04}
+\@namedef{pn@kappa:precision:B-sonnet:operation}{0.00}
+\@namedef{pn@kappa:precision:B-sonnet:relationship}{-0.13}
+\@namedef{pn@kappa:precision:B-sonnet:single}{0.11}
+\@namedef{pn@kappa:precision:B-sonnet:singlehigh}{-0.12}
+\@namedef{pn@kappa:precision:opus-sonnet}{0.59}
+\@namedef{pn@kappa:precision:opus-sonnet:attribute}{0.75}
+\@namedef{pn@kappa:precision:opus-sonnet:class}{0.65}
+\@namedef{pn@kappa:precision:opus-sonnet:enumeration}{1.00}
+\@namedef{pn@kappa:precision:opus-sonnet:multi}{0.50}
+\@namedef{pn@kappa:precision:opus-sonnet:noscaffold}{0.00}
+\@namedef{pn@kappa:precision:opus-sonnet:operation}{1.00}
+\@namedef{pn@kappa:precision:opus-sonnet:relationship}{0.00}
+\@namedef{pn@kappa:precision:opus-sonnet:single}{0.38}
+\@namedef{pn@kappa:precision:opus-sonnet:singlehigh}{0.88}
+\@namedef{pn@kappa:recall:A-B}{0.68}
+\@namedef{pn@kappa:recall:A-B:attribute}{0.60}
+\@namedef{pn@kappa:recall:A-B:class}{0.64}
+\@namedef{pn@kappa:recall:A-B:enumeration}{1.00}
+\@namedef{pn@kappa:recall:A-B:multi}{0.58}
+\@namedef{pn@kappa:recall:A-B:noscaffold}{0.57}
+\@namedef{pn@kappa:recall:A-B:operation}{0.70}
+\@namedef{pn@kappa:recall:A-B:relationship}{0.75}
+\@namedef{pn@kappa:recall:A-B:single}{0.79}
+\@namedef{pn@kappa:recall:A-B:singlehigh}{0.75}
+\@namedef{pn@kappa:recall:A-opus}{0.33}
+\@namedef{pn@kappa:recall:A-opus:attribute}{0.66}
+\@namedef{pn@kappa:recall:A-opus:class}{-0.05}
+\@namedef{pn@kappa:recall:A-opus:enumeration}{1.00}
+\@namedef{pn@kappa:recall:A-opus:multi}{0.35}
+\@namedef{pn@kappa:recall:A-opus:noscaffold}{0.39}
+\@namedef{pn@kappa:recall:A-opus:operation}{0.17}
+\@namedef{pn@kappa:recall:A-opus:relationship}{0.17}
+\@namedef{pn@kappa:recall:A-opus:single}{0.11}
+\@namedef{pn@kappa:recall:A-opus:singlehigh}{0.24}
+\@namedef{pn@kappa:recall:A-sonnet}{0.44}
+\@namedef{pn@kappa:recall:A-sonnet:attribute}{0.55}
+\@namedef{pn@kappa:recall:A-sonnet:class}{-0.05}
+\@namedef{pn@kappa:recall:A-sonnet:enumeration}{1.00}
+\@namedef{pn@kappa:recall:A-sonnet:multi}{0.58}
+\@namedef{pn@kappa:recall:A-sonnet:noscaffold}{0.36}
+\@namedef{pn@kappa:recall:A-sonnet:operation}{0.42}
+\@namedef{pn@kappa:recall:A-sonnet:relationship}{0.31}
+\@namedef{pn@kappa:recall:A-sonnet:single}{0.43}
+\@namedef{pn@kappa:recall:A-sonnet:singlehigh}{0.34}
+\@namedef{pn@kappa:recall:B-opus}{0.19}
+\@namedef{pn@kappa:recall:B-opus:attribute}{0.29}
+\@namedef{pn@kappa:recall:B-opus:class}{-0.04}
+\@namedef{pn@kappa:recall:B-opus:enumeration}{1.00}
+\@namedef{pn@kappa:recall:B-opus:multi}{0.25}
+\@namedef{pn@kappa:recall:B-opus:noscaffold}{0.16}
+\@namedef{pn@kappa:recall:B-opus:operation}{0.20}
+\@namedef{pn@kappa:recall:B-opus:relationship}{0.04}
+\@namedef{pn@kappa:recall:B-opus:single}{0.11}
+\@namedef{pn@kappa:recall:B-opus:singlehigh}{0.08}
+\@namedef{pn@kappa:recall:B-sonnet}{0.30}
+\@namedef{pn@kappa:recall:B-sonnet:attribute}{0.31}
+\@namedef{pn@kappa:recall:B-sonnet:class}{-0.04}
+\@namedef{pn@kappa:recall:B-sonnet:enumeration}{1.00}
+\@namedef{pn@kappa:recall:B-sonnet:multi}{0.52}
+\@namedef{pn@kappa:recall:B-sonnet:noscaffold}{0.21}
+\@namedef{pn@kappa:recall:B-sonnet:operation}{0.41}
+\@namedef{pn@kappa:recall:B-sonnet:relationship}{-0.01}
+\@namedef{pn@kappa:recall:B-sonnet:single}{0.32}
+\@namedef{pn@kappa:recall:B-sonnet:singlehigh}{0.05}
+\@namedef{pn@kappa:recall:opus-sonnet}{0.58}
+\@namedef{pn@kappa:recall:opus-sonnet:attribute}{0.59}
+\@namedef{pn@kappa:recall:opus-sonnet:class}{1.00}
+\@namedef{pn@kappa:recall:opus-sonnet:enumeration}{1.00}
+\@namedef{pn@kappa:recall:opus-sonnet:multi}{0.71}
+\@namedef{pn@kappa:recall:opus-sonnet:noscaffold}{0.49}
+\@namedef{pn@kappa:recall:opus-sonnet:operation}{0.45}
+\@namedef{pn@kappa:recall:opus-sonnet:relationship}{0.86}
+\@namedef{pn@kappa:recall:opus-sonnet:single}{0.14}
+\@namedef{pn@kappa:recall:opus-sonnet:singlehigh}{0.84}
+\@namedef{pn@minutes:multi}{13 [12, 16]}
+\@namedef{pn@minutes:multi:max}{16}
+\@namedef{pn@minutes:multi:median}{13}
+\@namedef{pn@minutes:multi:min}{12}
+\@namedef{pn@minutes:noscaffold}{2 [2, 2]}
+\@namedef{pn@minutes:noscaffold:max}{2}
+\@namedef{pn@minutes:noscaffold:median}{2}
+\@namedef{pn@minutes:noscaffold:min}{2}
+\@namedef{pn@minutes:single}{5 [3, 6]}
+\@namedef{pn@minutes:single:max}{6}
+\@namedef{pn@minutes:single:median}{5}
+\@namedef{pn@minutes:single:min}{3}
+\@namedef{pn@minutes:singlehigh}{14 [7, 17]}
+\@namedef{pn@minutes:singlehigh:max}{17}
+\@namedef{pn@minutes:singlehigh:median}{14}
+\@namedef{pn@minutes:singlehigh:min}{7}
+\@namedef{pn@n:precision:A-B}{200}
+\@namedef{pn@n:precision:A-B:attribute}{79}
+\@namedef{pn@n:precision:A-B:class}{37}
+\@namedef{pn@n:precision:A-B:enumeration}{5}
+\@namedef{pn@n:precision:A-B:multi}{60}
+\@namedef{pn@n:precision:A-B:noscaffold}{32}
+\@namedef{pn@n:precision:A-B:operation}{35}
+\@namedef{pn@n:precision:A-B:relationship}{44}
+\@namedef{pn@n:precision:A-B:single}{51}
+\@namedef{pn@n:precision:A-B:singlehigh}{57}
+\@namedef{pn@n:precision:A-opus}{200}
+\@namedef{pn@n:precision:A-opus:attribute}{79}
+\@namedef{pn@n:precision:A-opus:class}{37}
+\@namedef{pn@n:precision:A-opus:enumeration}{5}
+\@namedef{pn@n:precision:A-opus:multi}{60}
+\@namedef{pn@n:precision:A-opus:noscaffold}{32}
+\@namedef{pn@n:precision:A-opus:operation}{35}
+\@namedef{pn@n:precision:A-opus:relationship}{44}
+\@namedef{pn@n:precision:A-opus:single}{51}
+\@namedef{pn@n:precision:A-opus:singlehigh}{57}
+\@namedef{pn@n:precision:A-sonnet}{200}
+\@namedef{pn@n:precision:A-sonnet:attribute}{79}
+\@namedef{pn@n:precision:A-sonnet:class}{37}
+\@namedef{pn@n:precision:A-sonnet:enumeration}{5}
+\@namedef{pn@n:precision:A-sonnet:multi}{60}
+\@namedef{pn@n:precision:A-sonnet:noscaffold}{32}
+\@namedef{pn@n:precision:A-sonnet:operation}{35}
+\@namedef{pn@n:precision:A-sonnet:relationship}{44}
+\@namedef{pn@n:precision:A-sonnet:single}{51}
+\@namedef{pn@n:precision:A-sonnet:singlehigh}{57}
+\@namedef{pn@n:precision:B-opus}{200}
+\@namedef{pn@n:precision:B-opus:attribute}{79}
+\@namedef{pn@n:precision:B-opus:class}{37}
+\@namedef{pn@n:precision:B-opus:enumeration}{5}
+\@namedef{pn@n:precision:B-opus:multi}{60}
+\@namedef{pn@n:precision:B-opus:noscaffold}{32}
+\@namedef{pn@n:precision:B-opus:operation}{35}
+\@namedef{pn@n:precision:B-opus:relationship}{44}
+\@namedef{pn@n:precision:B-opus:single}{51}
+\@namedef{pn@n:precision:B-opus:singlehigh}{57}
+\@namedef{pn@n:precision:B-sonnet}{200}
+\@namedef{pn@n:precision:B-sonnet:attribute}{79}
+\@namedef{pn@n:precision:B-sonnet:class}{37}
+\@namedef{pn@n:precision:B-sonnet:enumeration}{5}
+\@namedef{pn@n:precision:B-sonnet:multi}{60}
+\@namedef{pn@n:precision:B-sonnet:noscaffold}{32}
+\@namedef{pn@n:precision:B-sonnet:operation}{35}
+\@namedef{pn@n:precision:B-sonnet:relationship}{44}
+\@namedef{pn@n:precision:B-sonnet:single}{51}
+\@namedef{pn@n:precision:B-sonnet:singlehigh}{57}
+\@namedef{pn@n:precision:opus-sonnet}{200}
+\@namedef{pn@n:precision:opus-sonnet:attribute}{79}
+\@namedef{pn@n:precision:opus-sonnet:class}{37}
+\@namedef{pn@n:precision:opus-sonnet:enumeration}{5}
+\@namedef{pn@n:precision:opus-sonnet:multi}{60}
+\@namedef{pn@n:precision:opus-sonnet:noscaffold}{32}
+\@namedef{pn@n:precision:opus-sonnet:operation}{35}
+\@namedef{pn@n:precision:opus-sonnet:relationship}{44}
+\@namedef{pn@n:precision:opus-sonnet:single}{51}
+\@namedef{pn@n:precision:opus-sonnet:singlehigh}{57}
+\@namedef{pn@n:recall:A-B}{200}
+\@namedef{pn@n:recall:A-B:attribute}{41}
+\@namedef{pn@n:recall:A-B:class}{29}
+\@namedef{pn@n:recall:A-B:enumeration}{6}
+\@namedef{pn@n:recall:A-B:multi}{59}
+\@namedef{pn@n:recall:A-B:noscaffold}{35}
+\@namedef{pn@n:recall:A-B:operation}{100}
+\@namedef{pn@n:recall:A-B:relationship}{24}
+\@namedef{pn@n:recall:A-B:single}{53}
+\@namedef{pn@n:recall:A-B:singlehigh}{53}
+\@namedef{pn@n:recall:A-opus}{200}
+\@namedef{pn@n:recall:A-opus:attribute}{41}
+\@namedef{pn@n:recall:A-opus:class}{29}
+\@namedef{pn@n:recall:A-opus:enumeration}{6}
+\@namedef{pn@n:recall:A-opus:multi}{59}
+\@namedef{pn@n:recall:A-opus:noscaffold}{35}
+\@namedef{pn@n:recall:A-opus:operation}{100}
+\@namedef{pn@n:recall:A-opus:relationship}{24}
+\@namedef{pn@n:recall:A-opus:single}{53}
+\@namedef{pn@n:recall:A-opus:singlehigh}{53}
+\@namedef{pn@n:recall:A-sonnet}{200}
+\@namedef{pn@n:recall:A-sonnet:attribute}{41}
+\@namedef{pn@n:recall:A-sonnet:class}{29}
+\@namedef{pn@n:recall:A-sonnet:enumeration}{6}
+\@namedef{pn@n:recall:A-sonnet:multi}{59}
+\@namedef{pn@n:recall:A-sonnet:noscaffold}{35}
+\@namedef{pn@n:recall:A-sonnet:operation}{100}
+\@namedef{pn@n:recall:A-sonnet:relationship}{24}
+\@namedef{pn@n:recall:A-sonnet:single}{53}
+\@namedef{pn@n:recall:A-sonnet:singlehigh}{53}
+\@namedef{pn@n:recall:B-opus}{200}
+\@namedef{pn@n:recall:B-opus:attribute}{41}
+\@namedef{pn@n:recall:B-opus:class}{29}
+\@namedef{pn@n:recall:B-opus:enumeration}{6}
+\@namedef{pn@n:recall:B-opus:multi}{59}
+\@namedef{pn@n:recall:B-opus:noscaffold}{35}
+\@namedef{pn@n:recall:B-opus:operation}{100}
+\@namedef{pn@n:recall:B-opus:relationship}{24}
+\@namedef{pn@n:recall:B-opus:single}{53}
+\@namedef{pn@n:recall:B-opus:singlehigh}{53}
+\@namedef{pn@n:recall:B-sonnet}{200}
+\@namedef{pn@n:recall:B-sonnet:attribute}{41}
+\@namedef{pn@n:recall:B-sonnet:class}{29}
+\@namedef{pn@n:recall:B-sonnet:enumeration}{6}
+\@namedef{pn@n:recall:B-sonnet:multi}{59}
+\@namedef{pn@n:recall:B-sonnet:noscaffold}{35}
+\@namedef{pn@n:recall:B-sonnet:operation}{100}
+\@namedef{pn@n:recall:B-sonnet:relationship}{24}
+\@namedef{pn@n:recall:B-sonnet:single}{53}
+\@namedef{pn@n:recall:B-sonnet:singlehigh}{53}
+\@namedef{pn@n:recall:opus-sonnet}{200}
+\@namedef{pn@n:recall:opus-sonnet:attribute}{41}
+\@namedef{pn@n:recall:opus-sonnet:class}{29}
+\@namedef{pn@n:recall:opus-sonnet:enumeration}{6}
+\@namedef{pn@n:recall:opus-sonnet:multi}{59}
+\@namedef{pn@n:recall:opus-sonnet:noscaffold}{35}
+\@namedef{pn@n:recall:opus-sonnet:operation}{100}
+\@namedef{pn@n:recall:opus-sonnet:relationship}{24}
+\@namedef{pn@n:recall:opus-sonnet:single}{53}
+\@namedef{pn@n:recall:opus-sonnet:singlehigh}{53}
+\@namedef{pn@ops:multi}{60 [49, 67]}
+\@namedef{pn@ops:multi:max}{67}
+\@namedef{pn@ops:multi:median}{60}
+\@namedef{pn@ops:multi:min}{49}
+\@namedef{pn@ops:noscaffold}{18 [7, 21]}
+\@namedef{pn@ops:noscaffold:max}{21}
+\@namedef{pn@ops:noscaffold:median}{18}
+\@namedef{pn@ops:noscaffold:min}{7}
+\@namedef{pn@ops:single}{54 [49, 58]}
+\@namedef{pn@ops:single:max}{58}
+\@namedef{pn@ops:single:median}{54}
+\@namedef{pn@ops:single:min}{49}
+\@namedef{pn@ops:singlehigh}{74 [57, 90]}
+\@namedef{pn@ops:singlehigh:max}{90}
+\@namedef{pn@ops:singlehigh:median}{74}
+\@namedef{pn@ops:singlehigh:min}{57}
+\@namedef{pn@outtok:multi}{108 [95, 139]}
+\@namedef{pn@outtok:multi:max}{139}
+\@namedef{pn@outtok:multi:median}{108}
+\@namedef{pn@outtok:multi:min}{95}
+\@namedef{pn@outtok:noscaffold}{18 [14, 18]}
+\@namedef{pn@outtok:noscaffold:max}{18}
+\@namedef{pn@outtok:noscaffold:median}{18}
+\@namedef{pn@outtok:noscaffold:min}{14}
+\@namedef{pn@outtok:single}{40 [25, 48]}
+\@namedef{pn@outtok:single:max}{48}
+\@namedef{pn@outtok:single:median}{40}
+\@namedef{pn@outtok:single:min}{25}
+\@namedef{pn@outtok:singlehigh}{108 [54, 124]}
+\@namedef{pn@outtok:singlehigh:max}{124}
+\@namedef{pn@outtok:singlehigh:median}{108}
+\@namedef{pn@outtok:singlehigh:min}{54}
+\@namedef{pn@precision:A:all}{0.90}
+\@namedef{pn@precision:A:all:ci}{[0.86, 0.94]}
+\@namedef{pn@precision:A:all:n}{200}
+\@namedef{pn@precision:A:attribute}{0.83}
+\@namedef{pn@precision:A:attribute:ci}{[0.75, 0.90]}
+\@namedef{pn@precision:A:attribute:n}{79}
+\@namedef{pn@precision:A:class}{0.96}
+\@namedef{pn@precision:A:class:ci}{[0.91, 1.00]}
+\@namedef{pn@precision:A:class:n}{37}
+\@namedef{pn@precision:A:enumeration}{0.90}
+\@namedef{pn@precision:A:enumeration:ci}{[0.70, 1.00]}
+\@namedef{pn@precision:A:enumeration:n}{5}
+\@namedef{pn@precision:A:multi}{0.88}
+\@namedef{pn@precision:A:multi:ci}{[0.81, 0.95]}
+\@namedef{pn@precision:A:multi:n}{60}
+\@namedef{pn@precision:A:noscaffold}{0.89}
+\@namedef{pn@precision:A:noscaffold:ci}{[0.78, 0.98]}
+\@namedef{pn@precision:A:noscaffold:n}{32}
+\@namedef{pn@precision:A:operation}{0.99}
+\@namedef{pn@precision:A:operation:ci}{[0.96, 1.00]}
+\@namedef{pn@precision:A:operation:n}{35}
+\@namedef{pn@precision:A:relationship}{0.92}
+\@namedef{pn@precision:A:relationship:ci}{[0.86, 0.97]}
+\@namedef{pn@precision:A:relationship:n}{44}
+\@namedef{pn@precision:A:single}{0.94}
+\@namedef{pn@precision:A:single:ci}{[0.89, 0.98]}
+\@namedef{pn@precision:A:single:n}{51}
+\@namedef{pn@precision:A:singlehigh}{0.89}
+\@namedef{pn@precision:A:singlehigh:ci}{[0.83, 0.95]}
+\@namedef{pn@precision:A:singlehigh:n}{57}
+\@namedef{pn@precision:B:all}{0.92}
+\@namedef{pn@precision:B:all:ci}{[0.88, 0.94]}
+\@namedef{pn@precision:B:all:n}{200}
+\@namedef{pn@precision:B:attribute}{0.92}
+\@namedef{pn@precision:B:attribute:ci}{[0.87, 0.96]}
+\@namedef{pn@precision:B:attribute:n}{79}
+\@namedef{pn@precision:B:class}{0.95}
+\@namedef{pn@precision:B:class:ci}{[0.89, 0.99]}
+\@namedef{pn@precision:B:class:n}{37}
+\@namedef{pn@precision:B:enumeration}{1.00}
+\@namedef{pn@precision:B:enumeration:ci}{[1.00, 1.00]}
+\@namedef{pn@precision:B:enumeration:n}{5}
+\@namedef{pn@precision:B:multi}{0.93}
+\@namedef{pn@precision:B:multi:ci}{[0.88, 0.97]}
+\@namedef{pn@precision:B:multi:n}{60}
+\@namedef{pn@precision:B:noscaffold}{0.92}
+\@namedef{pn@precision:B:noscaffold:ci}{[0.83, 0.98]}
+\@namedef{pn@precision:B:noscaffold:n}{32}
+\@namedef{pn@precision:B:operation}{0.90}
+\@namedef{pn@precision:B:operation:ci}{[0.80, 0.97]}
+\@namedef{pn@precision:B:operation:n}{35}
+\@namedef{pn@precision:B:relationship}{0.90}
+\@namedef{pn@precision:B:relationship:ci}{[0.82, 0.97]}
+\@namedef{pn@precision:B:relationship:n}{44}
+\@namedef{pn@precision:B:single}{0.92}
+\@namedef{pn@precision:B:single:ci}{[0.85, 0.98]}
+\@namedef{pn@precision:B:single:n}{51}
+\@namedef{pn@precision:B:singlehigh}{0.89}
+\@namedef{pn@precision:B:singlehigh:ci}{[0.82, 0.96]}
+\@namedef{pn@precision:B:singlehigh:n}{57}
+\@namedef{pn@precision:opus:all}{0.98}
+\@namedef{pn@precision:opus:all:ci}{[0.96, 0.99]}
+\@namedef{pn@precision:opus:all:n}{200}
+\@namedef{pn@precision:opus:attribute}{0.96}
+\@namedef{pn@precision:opus:attribute:ci}{[0.92, 0.99]}
+\@namedef{pn@precision:opus:attribute:n}{79}
+\@namedef{pn@precision:opus:class}{0.97}
+\@namedef{pn@precision:opus:class:ci}{[0.93, 1.00]}
+\@namedef{pn@precision:opus:class:n}{37}
+\@namedef{pn@precision:opus:enumeration}{1.00}
+\@namedef{pn@precision:opus:enumeration:ci}{[1.00, 1.00]}
+\@namedef{pn@precision:opus:enumeration:n}{5}
+\@namedef{pn@precision:opus:multi}{0.97}
+\@namedef{pn@precision:opus:multi:ci}{[0.93, 0.99]}
+\@namedef{pn@precision:opus:multi:n}{60}
+\@namedef{pn@precision:opus:noscaffold}{1.00}
+\@namedef{pn@precision:opus:noscaffold:ci}{[1.00, 1.00]}
+\@namedef{pn@precision:opus:noscaffold:n}{32}
+\@namedef{pn@precision:opus:operation}{1.00}
+\@namedef{pn@precision:opus:operation:ci}{[1.00, 1.00]}
+\@namedef{pn@precision:opus:operation:n}{35}
+\@namedef{pn@precision:opus:relationship}{1.00}
+\@namedef{pn@precision:opus:relationship:ci}{[1.00, 1.00]}
+\@namedef{pn@precision:opus:relationship:n}{44}
+\@namedef{pn@precision:opus:single}{0.99}
+\@namedef{pn@precision:opus:single:ci}{[0.97, 1.00]}
+\@namedef{pn@precision:opus:single:n}{51}
+\@namedef{pn@precision:opus:singlehigh}{0.96}
+\@namedef{pn@precision:opus:singlehigh:ci}{[0.93, 0.99]}
+\@namedef{pn@precision:opus:singlehigh:n}{57}
+\@namedef{pn@precision:researchers:scaffolded:max}{0.94}
+\@namedef{pn@precision:researchers:scaffolded:min}{0.88}
+\@namedef{pn@precision:sonnet:all}{0.96}
+\@namedef{pn@precision:sonnet:all:ci}{[0.94, 0.97]}
+\@namedef{pn@precision:sonnet:all:n}{200}
+\@namedef{pn@precision:sonnet:attribute}{0.93}
+\@namedef{pn@precision:sonnet:attribute:ci}{[0.89, 0.97]}
+\@namedef{pn@precision:sonnet:attribute:n}{79}
+\@namedef{pn@precision:sonnet:class}{0.99}
+\@namedef{pn@precision:sonnet:class:ci}{[0.96, 1.00]}
+\@namedef{pn@precision:sonnet:class:n}{37}
+\@namedef{pn@precision:sonnet:enumeration}{1.00}
+\@namedef{pn@precision:sonnet:enumeration:ci}{[1.00, 1.00]}
+\@namedef{pn@precision:sonnet:enumeration:n}{5}
+\@namedef{pn@precision:sonnet:multi}{0.94}
+\@namedef{pn@precision:sonnet:multi:ci}{[0.90, 0.98]}
+\@namedef{pn@precision:sonnet:multi:n}{60}
+\@namedef{pn@precision:sonnet:noscaffold}{0.98}
+\@namedef{pn@precision:sonnet:noscaffold:ci}{[0.95, 1.00]}
+\@namedef{pn@precision:sonnet:noscaffold:n}{32}
+\@namedef{pn@precision:sonnet:operation}{1.00}
+\@namedef{pn@precision:sonnet:operation:ci}{[1.00, 1.00]}
+\@namedef{pn@precision:sonnet:operation:n}{35}
+\@namedef{pn@precision:sonnet:relationship}{0.94}
+\@namedef{pn@precision:sonnet:relationship:ci}{[0.89, 0.99]}
+\@namedef{pn@precision:sonnet:relationship:n}{44}
+\@namedef{pn@precision:sonnet:single}{0.96}
+\@namedef{pn@precision:sonnet:single:ci}{[0.92, 0.99]}
+\@namedef{pn@precision:sonnet:single:n}{51}
+\@namedef{pn@precision:sonnet:singlehigh}{0.96}
+\@namedef{pn@precision:sonnet:singlehigh:ci}{[0.91, 0.99]}
+\@namedef{pn@precision:sonnet:singlehigh:n}{57}
+\@namedef{pn@precisionw:A:scaffolded}{0.93}
+\@namedef{pn@precisionw:B:scaffolded}{0.95}
+\@namedef{pn@recall:A:all}{0.88}
+\@namedef{pn@recall:A:all:ci}{[0.83, 0.91]}
+\@namedef{pn@recall:A:all:n}{200}
+\@namedef{pn@recall:A:attribute}{0.84}
+\@namedef{pn@recall:A:attribute:ci}{[0.74, 0.93]}
+\@namedef{pn@recall:A:attribute:n}{41}
+\@namedef{pn@recall:A:class}{0.97}
+\@namedef{pn@recall:A:class:ci}{[0.91, 1.00]}
+\@namedef{pn@recall:A:class:n}{29}
+\@namedef{pn@recall:A:enumeration}{1.00}
+\@namedef{pn@recall:A:enumeration:ci}{[1.00, 1.00]}
+\@namedef{pn@recall:A:enumeration:n}{6}
+\@namedef{pn@recall:A:multi}{0.92}
+\@namedef{pn@recall:A:multi:ci}{[0.86, 0.97]}
+\@namedef{pn@recall:A:multi:n}{59}
+\@namedef{pn@recall:A:noscaffold}{0.69}
+\@namedef{pn@recall:A:noscaffold:ci}{[0.56, 0.80]}
+\@namedef{pn@recall:A:noscaffold:n}{35}
+\@namedef{pn@recall:A:operation}{0.86}
+\@namedef{pn@recall:A:operation:ci}{[0.81, 0.92]}
+\@namedef{pn@recall:A:operation:n}{100}
+\@namedef{pn@recall:A:relationship}{0.83}
+\@namedef{pn@recall:A:relationship:ci}{[0.71, 0.94]}
+\@namedef{pn@recall:A:relationship:n}{24}
+\@namedef{pn@recall:A:single}{0.90}
+\@namedef{pn@recall:A:single:ci}{[0.82, 0.96]}
+\@namedef{pn@recall:A:single:n}{53}
+\@namedef{pn@recall:A:singlehigh}{0.93}
+\@namedef{pn@recall:A:singlehigh:ci}{[0.87, 0.98]}
+\@namedef{pn@recall:A:singlehigh:n}{53}
+\@namedef{pn@recall:B:all}{0.89}
+\@namedef{pn@recall:B:all:ci}{[0.85, 0.93]}
+\@namedef{pn@recall:B:all:n}{200}
+\@namedef{pn@recall:B:attribute}{0.90}
+\@namedef{pn@recall:B:attribute:ci}{[0.84, 0.96]}
+\@namedef{pn@recall:B:attribute:n}{41}
+\@namedef{pn@recall:B:class}{0.93}
+\@namedef{pn@recall:B:class:ci}{[0.84, 1.00]}
+\@namedef{pn@recall:B:class:n}{29}
+\@namedef{pn@recall:B:enumeration}{1.00}
+\@namedef{pn@recall:B:enumeration:ci}{[1.00, 1.00]}
+\@namedef{pn@recall:B:enumeration:n}{6}
+\@namedef{pn@recall:B:multi}{0.92}
+\@namedef{pn@recall:B:multi:ci}{[0.86, 0.97]}
+\@namedef{pn@recall:B:multi:n}{59}
+\@namedef{pn@recall:B:noscaffold}{0.76}
+\@namedef{pn@recall:B:noscaffold:ci}{[0.64, 0.87]}
+\@namedef{pn@recall:B:noscaffold:n}{35}
+\@namedef{pn@recall:B:operation}{0.88}
+\@namedef{pn@recall:B:operation:ci}{[0.82, 0.93]}
+\@namedef{pn@recall:B:operation:n}{100}
+\@namedef{pn@recall:B:relationship}{0.85}
+\@namedef{pn@recall:B:relationship:ci}{[0.73, 0.96]}
+\@namedef{pn@recall:B:relationship:n}{24}
+\@namedef{pn@recall:B:single}{0.90}
+\@namedef{pn@recall:B:single:ci}{[0.82, 0.96]}
+\@namedef{pn@recall:B:single:n}{53}
+\@namedef{pn@recall:B:singlehigh}{0.94}
+\@namedef{pn@recall:B:singlehigh:ci}{[0.89, 0.99]}
+\@namedef{pn@recall:B:singlehigh:n}{53}
+\@namedef{pn@recall:opus:all}{0.93}
+\@namedef{pn@recall:opus:all:ci}{[0.90, 0.95]}
+\@namedef{pn@recall:opus:all:n}{200}
+\@namedef{pn@recall:opus:attribute}{0.85}
+\@namedef{pn@recall:opus:attribute:ci}{[0.76, 0.94]}
+\@namedef{pn@recall:opus:attribute:n}{41}
+\@namedef{pn@recall:opus:class}{0.98}
+\@namedef{pn@recall:opus:class:ci}{[0.95, 1.00]}
+\@namedef{pn@recall:opus:class:n}{29}
+\@namedef{pn@recall:opus:enumeration}{1.00}
+\@namedef{pn@recall:opus:enumeration:ci}{[1.00, 1.00]}
+\@namedef{pn@recall:opus:enumeration:n}{6}
+\@namedef{pn@recall:opus:multi}{0.92}
+\@namedef{pn@recall:opus:multi:ci}{[0.86, 0.97]}
+\@namedef{pn@recall:opus:multi:n}{59}
+\@namedef{pn@recall:opus:noscaffold}{0.84}
+\@namedef{pn@recall:opus:noscaffold:ci}{[0.73, 0.93]}
+\@namedef{pn@recall:opus:noscaffold:n}{35}
+\@namedef{pn@recall:opus:operation}{0.94}
+\@namedef{pn@recall:opus:operation:ci}{[0.91, 0.97]}
+\@namedef{pn@recall:opus:operation:n}{100}
+\@namedef{pn@recall:opus:relationship}{0.92}
+\@namedef{pn@recall:opus:relationship:ci}{[0.83, 0.98]}
+\@namedef{pn@recall:opus:relationship:n}{24}
+\@namedef{pn@recall:opus:single}{0.98}
+\@namedef{pn@recall:opus:single:ci}{[0.95, 1.00]}
+\@namedef{pn@recall:opus:single:n}{53}
+\@namedef{pn@recall:opus:singlehigh}{0.94}
+\@namedef{pn@recall:opus:singlehigh:ci}{[0.90, 0.98]}
+\@namedef{pn@recall:opus:singlehigh:n}{53}
+\@namedef{pn@recall:researchers:scaffolded:max}{0.94}
+\@namedef{pn@recall:researchers:scaffolded:min}{0.90}
+\@namedef{pn@recall:sonnet:all}{0.90}
+\@namedef{pn@recall:sonnet:all:ci}{[0.86, 0.93]}
+\@namedef{pn@recall:sonnet:all:n}{200}
+\@namedef{pn@recall:sonnet:attribute}{0.82}
+\@namedef{pn@recall:sonnet:attribute:ci}{[0.71, 0.91]}
+\@namedef{pn@recall:sonnet:attribute:n}{41}
+\@namedef{pn@recall:sonnet:class}{0.98}
+\@namedef{pn@recall:sonnet:class:ci}{[0.95, 1.00]}
+\@namedef{pn@recall:sonnet:class:n}{29}
+\@namedef{pn@recall:sonnet:enumeration}{1.00}
+\@namedef{pn@recall:sonnet:enumeration:ci}{[1.00, 1.00]}
+\@namedef{pn@recall:sonnet:enumeration:n}{6}
+\@namedef{pn@recall:sonnet:multi}{0.87}
+\@namedef{pn@recall:sonnet:multi:ci}{[0.80, 0.93]}
+\@namedef{pn@recall:sonnet:multi:n}{59}
+\@namedef{pn@recall:sonnet:noscaffold}{0.86}
+\@namedef{pn@recall:sonnet:noscaffold:ci}{[0.74, 0.96]}
+\@namedef{pn@recall:sonnet:noscaffold:n}{35}
+\@namedef{pn@recall:sonnet:operation}{0.90}
+\@namedef{pn@recall:sonnet:operation:ci}{[0.84, 0.94]}
+\@namedef{pn@recall:sonnet:operation:n}{100}
+\@namedef{pn@recall:sonnet:relationship}{0.90}
+\@namedef{pn@recall:sonnet:relationship:ci}{[0.81, 0.96]}
+\@namedef{pn@recall:sonnet:relationship:n}{24}
+\@namedef{pn@recall:sonnet:single}{0.92}
+\@namedef{pn@recall:sonnet:single:ci}{[0.85, 0.97]}
+\@namedef{pn@recall:sonnet:single:n}{53}
+\@namedef{pn@recall:sonnet:singlehigh}{0.92}
+\@namedef{pn@recall:sonnet:singlehigh:ci}{[0.87, 0.97]}
+\@namedef{pn@recall:sonnet:singlehigh:n}{53}
+\@namedef{pn@runs:multi}{5}
+\@namedef{pn@runs:noscaffold}{3}
+\@namedef{pn@runs:single}{5}
+\@namedef{pn@runs:singlehigh}{5}
+\makeatother
+% --- END inlined numbers.tex ---
+
+\begin{document}
+
+\title{Manual Labour: Scaffolded Language Model Agents Turn the Airport CDM Manual into a Class Model\thanks{This research is supported by the National Research Foundation, Singapore and the Civil Aviation Authority of Singapore, under its Aviation Transformation Programme -- Airport (Award No.: AT\_AIRPORT/2026/ARES/TEN-X-P1). Any opinions, findings and conclusions or recommendations expressed in this material are those of the author(s) and do not reflect the views of National Research Foundation, Singapore and the Civil Aviation Authority of Singapore.}
+}
+
+\author{
+\IEEEauthorblockN{Darryl Teo, Adharsha Sam, Rakesh Nagi, Nuno Antunes Ribeiro}
+\IEEEauthorblockA{\textit{Aviation Studies Institute} \\
+\textit{Singapore University of Technology and Design}\\
+Singapore \\
+\{darryl\_teo, adharsha\_devahi, rakesh\_nagi, nuno\_ribeiro\}@sutd.edu.sg}
+}
+
+\maketitle
+
+\begin{abstract}
+Software for airport analytics, optimisation, and simulation is written against a class model of flights, milestones, stakeholders, and times, with typed attributes, operations, and inheritance. For Airport Collaborative Decision-Making (A-CDM), what that model must contain is published only as prose in the EUROCONTROL manual, and each implementer turns the prose into a model by hand. This paper presents a framework in which language model agents derive that model from the manual's sixteen milestone tables, and an evaluation against the document itself instead of a reference model. Two researchers and two language models graded samples of the generated models blind to the generating pipeline, giving recall, precision, and inter-rater agreement. Given a minimal scaffold traced to published conventions and a domain expert, a single agent returns such a model in about \pn{minutes:single:median} minutes. Graded by the researchers, the scaffolded models reach a recall of \pn{recall:researchers:scaffolded:min} to \pn{recall:researchers:scaffolded:max} and a precision of \pn{precision:researchers:scaffolded:min} to \pn{precision:researchers:scaffolded:max}. Removing the scaffold and the step-by-step instructions lowers recall by \pn{diff:recall:scaffolded-noscaffold:B} and \pn{diff:recall:scaffolded-noscaffold:A} as graded by the two researchers, and leaves the manual's time quantities as primitive attributes, whereas splitting the same instructions across six role-specialised agents costs \pn{costratio:multi:single} times as much with no significant gain. Two language models that graded the same items were more generous than the researchers on both metrics, most of all on the models that hold the least, so a sample still needs a human grader. The framework, the evaluation materials, and the generated A-CDM class models are available at \url{https://github.com/darrylteo/acdm-uml-agents}.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Airport Collaborative Decision-Making, UML, Large Language Models, Multi-Agent Systems, Knowledge Engineering, Airport Management
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+Airport process analytics, optimisation, and simulation rely on software; object-oriented software, in turn, is built from a class model comprising the classes, typed attributes, and operations that define a program~\cite{Larman2004}. For Airport Collaborative Decision-Making (A-CDM), research groups have independently built software of this kind, from an agent-based simulator of the milestone process~\cite{Garcia2014} to an optimisation of ground operations aligned with A-CDM~\cite{Weiszer2015} and a post-operational analysis of A-CDM timestamps~\cite{Zuniga2024}. Each needs the same model of flights, milestones, stakeholders, and time quantities, and each needs the rules that connect them, such as the derivation of the target take-off time from the target off-block time and the taxi-out time.
+
+The air traffic management (ATM) community has standardised the data half of that model. EUROCONTROL's A-CDM extension to the Flight Information Exchange Model (FIXM) defines the A-CDM vocabulary as a conceptual data model~\cite{FIXMACDM2014}, and the Aviation Information Data Exchange (AIDX) carries its timestamps between airports and airlines~\cite{AIDX}. Their entries, however, are data items, so the manual's rules, tolerances, and triggered procedures still reach code only through a person who reads them. Large language models (LLMs), meanwhile, now generate class models from text~\cite{Chen2023, Giannouris2025}, and dividing the work among role-specialised agents has been reported to help~\cite{Giannouris2025, Talukder2026}. That evidence, however, comes from classroom exercises, requirements, and contracts, scored against one modeller's reference or by language models alone, and none of the class-model studies scores operations, which are what carry a document's rules into code.
+
+This paper therefore asks three questions of the EUROCONTROL A-CDM milestone document~\cite{EUROCONTROL2017}. First, can a language model agent derive from it an implementable class model? We call a model implementable when its attributes are typed, the document's rules are its operations, and things the document treats as kinds of one thing share a superclass. Second, is the quality of that model decided by the scaffold, the short statement of modelling conventions that every agent receives, or by splitting the work across several specialised agents? Third, can the model be measured against the document when no reference model exists?
+
+An analysis of the eighteen models generated in this study answers the three questions as follows. First, a single agent can derive the model, with typed attributes, operations, and inheritance. Graded blind by two researchers, the scaffolded models reach a recall of \pn{recall:researchers:scaffolded:min} to \pn{recall:researchers:scaffolded:max} and a precision of \pn{precision:researchers:scaffolded:min} to \pn{precision:researchers:scaffolded:max}. Second, removing the scaffold and the step-by-step instructions significantly lowers the result, whereas the multi-agent pipeline brings no significant gain. Without them the researchers' recall falls by \pn{diff:recall:scaffolded-noscaffold:B} and \pn{diff:recall:scaffolded-noscaffold:A}, and a six-agent pipeline costs \pn{costratio:multi:single} times as much as the single agent. Third, the document can serve as its own reference, although a person still needs to grade a sample. Language model graders are more generous than the researchers on both metrics. On recall they credit information that the researchers find missing, most often in the weakest models. Graded by \texttt{claude-sonnet-5} alone, the loss of recall without the scaffold and the instructions would therefore not have been significant. On precision, they accept many of the elements that both researchers mark down.
+
+The contributions of this paper are as follows.
+
+\begin{enumerate}
+\item \emph{A framework that derives an implementable class model from an operational document.} A minimal, fully traceable scaffold and a fixed JSON schema, rendered by code to a diagram and a code skeleton, serve a six-agent pipeline and a single agent alike.
+\item \emph{An evaluation against the source document instead of a reference model.} Recall, how much of the document a model holds, and precision, how much of a model the document supports, are graded blind on sampled items by two researchers and two language models, so that the comparison shows how far a model grader's grades depart from a person's.
+\item \emph{A controlled comparison showing that the instructions an agent receives, and not a multi-agent pipeline, decide how much of the document the model holds.} The pipeline is compared with a single agent, a budget-matched single agent, a probe without the scaffold and the step-by-step instructions, and the scaffold alone.
+\item \emph{Release of the framework's materials,} namely the scaffold, the prompts, every generated model with an interactive viewer, the claim inventory, and the grading pages, at \url{https://github.com/darrylteo/acdm-uml-agents}.
+\end{enumerate}
+
+\section{Related Work}
+
+\subsection{Airport Collaborative Decision-Making}
+\label{sec:rw-acdm}
+
+Airport Collaborative Decision-Making (A-CDM) is the EUROCONTROL concept under which the airport operator, aircraft operators, ground handlers, air traffic control, and the Network Manager share one picture of a flight's progress on the ground~\cite{EUROCONTROL2017}. Its core is the milestone approach, sixteen events that follow a flight from the activation of its flight plan, through the inbound flight's take-off from the outstation, landing, and in-block, and the turn-round, to the outbound flight's off-block and take-off. Each milestone is specified by the same eight fields, among them its originator, timing, data accuracy, effect on downstream estimates, and triggered procedures.
+
+\subsection{Information Models for Air Traffic Management}
+\label{sec:rw-models}
+
+The ATM community maintains shared information models built over years of committee work. NASA's ATM ontology~\cite{NASA2017} formalises flights, aircraft, airspace, and routes in more than 150 ontology classes, EUROCONTROL's ATM Information Reference Model (AIRM)~\cite{AIRM} is the openly published reference vocabulary, FIXM~\cite{FIXM} the ICAO-endorsed exchange standard for flight data, and the IATA and ACI AIDX~\cite{AIDX} the standard for airport--airline messaging. Closest to this study, EUROCONTROL's A-CDM extension to FIXM~\cite{FIXMACDM2014} is a conceptual model and data dictionary of the A-CDM vocabulary, released for research rather than operational use. These models define the data that A-CDM exchanges. None of them holds what the manual says to do with that data, such as how the target off-block time is derived or which partners a milestone notifies, as operations, and none was derived from the document automatically. That behaviour is what software needs, and it is what this study extracts.
+
+\subsection{Language-Model Generation of Class Models}
+\label{sec:rw-llm}
+
+\subsubsection{Knowledge graphs and ontologies}
+Instruction-following LLMs now construct ontologies and knowledge graphs from text~\cite{Zhang2024, Kommineni2024, Incitti2024, Talukder2026, Pan2023}, and our prior work extracted the procedure sequences and stakeholder attributions of the same A-CDM document with an expert-curated ontology as scaffold~\cite{Teo2026}. These systems, however, produce knowledge graphs, ontologies, or process structures, none of which carries the document's rules as operations.
+
+\subsubsection{Class diagrams from a single model}
+C\'amara et al.~\cite{Camara2023} found ChatGPT's Unified Modeling Language (UML) models limited by syntactic and semantic errors and inconsistent across runs, and De Bari et al.~\cite{DeBari2024}, on twenty exercises, found LLM diagrams as understandable as a human solver's but with significantly more semantic errors. Chen et al.~\cite{Chen2023} graded GPT-4's classes, attributes, and associations on eight domain-modelling exercises by hand with a credit of 1, 0.5, or 0, and their released sheets give mean F1 of 0.67 to 0.76 for classes, 0.50 to 0.61 for attributes, and 0.25 to 0.34 for associations.
+
+\subsubsection{Multi-agent pipelines}
+NOMAD~\cite{Giannouris2025} decomposes generation into entity-extraction, relationship-classification, and synthesis agents and raises average F1 over a single-model baseline. On its larger case study, however, its attribute F1 fell from the baseline's 0.59 to 0.44, because a late inheritance inference left an earlier agent's attributes redundant with no agent able to retract them. Talukder et al.~\cite{Talukder2026} compare a single agent against a four-role multi-agent system for ontology generation from insurance contracts, judged by a panel of five LLMs, and attribute the gain to front-loaded planning from one run per condition. These pipelines descend from MetaGPT~\cite{Hong2024}, whose architect role emits class diagrams from a requirements document, and their review steps from Self-Refine~\cite{Madaan2023} and Reflexion~\cite{Shinn2023}. Their source texts, however, are classroom exercises of 8 to 25 elements, contracts, or requirements written from a database schema that also produced the reference they are scored against~\cite{Giannouris2025}, and none scores operations.
+
+\subsection{Evaluation Without a Reference Model}
+\label{sec:rw-eval}
+
+The studies above score a model against one modeller's reference, or against language model judges alone. Delcourt et al.~\cite{Delcourt2026} test LLM judges that grade a class diagram against its text without a reference, validating them primarily by injected defects, with four annotators checking 60 of the judges' outputs. Outside modelling, summaries are scored against content units that people annotate across human-written summaries of the same texts~\cite{Nenkova2004}, and generated text against atomic facts checked for support~\cite{Min2023}, which are the recall and precision this study applies to a class model. Where language models grade, their agreement with people varies widely between tasks, so they must be validated against human grades before use~\cite{Bavaresco2025}. Keeping people in the loop also pays directly. When the 20\% of judgements most likely to be biased were passed to human annotators, the accuracy of a calibrated GPT-4 against the human majority rose from 62.5\% to 73.8\%~\cite{Wang2024Fair}.
+
+\subsection{Research Gap}
+\label{sec:rw-gap}
+
+To the best of our knowledge, no published work generates class models from aviation operational documentation, measures both what such a model misses and what it invents against the document itself, with people and models grading the same items, or tests whether a multi-agent pipeline helps on a document of this kind against a budget-matched single agent. This paper does all three.
+
+\section{Framework}
+\label{sec:framework}
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\scriptsize\sffamily,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, minimum height=0.8cm},
+  io/.style={box, fill=gray!12},
+  agent/.style={box, fill=blue!8, minimum width=1.42cm, inner sep=2pt},
+  ev/.style={box, fill=orange!12},
+  arr/.style={-{Stealth[length=4pt]}, semithick},
+  lab/.style={font=\scriptsize\itshape\sffamily, inner sep=1pt}
+]
+\node[io, text width=2.4cm] (doc) at (1.3,1.2) {Milestone document\\16 tables $\times$ 8 fields};
+\node[io, text width=2.4cm] (scaf) at (1.3,-0.3) {Scaffold\\conventions, packages, placement rules};
+\foreach \i/\n/\t in {1/an/Analyst, 2/cl/Class, 3/at/Attribute, 4/op/Operation, 5/re/Relationship, 6/rv/Reviewer}
+  \node[agent] (\n) at ({2.45+1.65*\i},1.2) {\t};
+\foreach \a/\b in {an/cl, cl/at, at/op, op/re, re/rv} \draw[arr] (\a) -- (\b);
+\node[lab, anchor=south west] at ([yshift=2pt]an.north west) {Multi-agent pipeline, six calls in sequence, at medium reasoning effort};
+\node[box, fill=green!10, minimum width=9.6cm] (single) at (8.225,-0.3) {Single agent, given the same six steps in one call, at medium or at high reasoning effort};
+\draw[semithick] (doc.east) -- (2.95,1.2) (scaf.east) -- (2.95,-0.3) (2.95,1.2) -- (2.95,-0.3);
+\draw[arr] (2.95,1.2) -- (an.west);
+\draw[arr] (2.95,-0.3) -- (single.west);
+\node[io, text width=1.6cm, minimum height=2.3cm] (json) at (14.55,0.45) {Class model in a fixed JSON schema};
+\draw[arr] (rv.east) -- (rv.east -| json.west);
+\draw[arr] (single.east) -- (single.east -| json.west);
+\node[io, text width=2.3cm, minimum height=0.6cm] (puml) at (17.1,1.35) {PlantUML diagram};
+\node[io, text width=2.3cm, minimum height=0.6cm] (code) at (17.1,0.45) {Python code skeleton};
+\node[io, text width=2.3cm, minimum height=0.6cm] (view) at (17.1,-0.45) {Viewer linking each element to its milestones};
+\foreach \o in {puml, code, view} \draw[arr] (json.east |- \o) -- (\o.west);
+\node[lab, anchor=south] at ([yshift=2pt]puml.north) {Rendered by code};
+\node[ev, text width=3.3cm] (inv) at (2.05,-2.05) {Claim inventory\\\pn{inv:active} claims, decided by two researchers};
+\node[ev, text width=4.3cm] (items) at (7.1,-2.05) {400 items drawn at random\\200 recall (claim, model), 200 precision (element, cited milestone)};
+\node[ev, text width=3.6cm] (grade) at (12.1,-2.05) {Graded 1, 0.5, or 0, blind\\by two researchers and two language models};
+\node[ev, text width=2.3cm] (stats) at (17.1,-2.05) {Mean grade per grader, agreement};
+\draw[arr] (doc.west) -- ++(-0.25,0) |- (inv.west);
+\draw[arr] (inv) -- (items);
+\draw[arr] (items) -- (grade);
+\draw[arr] (grade) -- (stats);
+\draw[arr] (json.south) -- ++(0,-0.45) -| ([xshift=1.2cm]items.north);
+\node[lab, anchor=south west] at ([yshift=2pt]inv.north east) {Evaluation against the document};
+\end{tikzpicture}}
+\caption{The framework and its evaluation. Top, the document and the scaffold go either to a pipeline of six role-specialised agents or to a single agent given the same six steps, and code renders the returned JSON model. Bottom, sampled items pairing the document with the models are graded blind.}
+\label{fig:framework}
+\end{figure*}
+
+The framework takes an operational document and a minimal scaffold and returns a class model (Fig.~\ref{fig:framework}). The source document is the sixteen milestone tables of our prior work~\cite{Teo2026}, extracted into one record per milestone with the eight fields of Section~\ref{sec:rw-acdm}, about 3,900 words of verbatim text in which each field is prefixed by its name, short enough that every agent receives the whole of it.
+
+\subsection{Scaffold}
+\label{sec:f-scaffold}
+
+The scaffold is the only structure the framework imposes. Its one rule is that every element must trace to a citable convention or to the domain expert among the authors, and none of it may come from a language model. A more detailed structure in the prompt would pre-solve the modelling task, and any error in it would propagate into every output.
+
+Under this rule the scaffold gives the model a vocabulary and rules for mapping the document onto it. It states that the model is the basis of software~\cite{Larman2004}, so every quantity the document names becomes a typed attribute of the class that holds it, and every rule, check, tolerance, trigger, or notification becomes an operation. Where the document treats several things as kinds of one thing, they share a superclass that declares their common members once~\cite{Fowler2004}. Every class carries one of Jacobson's analysis stereotypes, \texttt{entity}, \texttt{boundary}, or \texttt{control}~\cite{Jacobson1992, Kruchten2003}, and sits in one of six packages named by the domain expert, \texttt{Stakeholders}, \texttt{Flights}, \texttt{Timings}, \texttt{Milestones}, \texttt{Systems}, and \texttt{Messages}. The scaffold also states two facts from the manual~\cite{EUROCONTROL2017}. Every milestone has the same eight fields, and every time quantity is named by a prefix (scheduled, estimated, target, actual, or calculated) and an event, so the model can find both families of subclasses without the scaffold naming a class. Four placement rules resolve the ambiguities a reader of this document meets. An operation sits on the class the document names as performing it; information about a flight lives in \texttt{Flights} and its exchange is a message; each time quantity is a class in \texttt{Timings} that keeps every successive value with its originator and time of update; and a status is an enumeration.
+
+\subsection{Output Schema and Rendering}
+\label{sec:f-schema}
+
+Whereas the scaffold says what the model should contain, the schema fixes the form in which it is returned. A model is a JSON document of packages, classes, enumerations, and relationships. A class carries its package, stereotype, a one-sentence definition, the milestones whose text grounds it, typed attributes, and operations with typed parameters, a return type, and a description that states any rule or formula the document gives. Relationships are generalizations, associations, aggregations, compositions, or dependencies, with multiplicities where stated. The schema is enforced through the provider's structured-output mechanism, so every run returns a well-formed model.
+
+Code then renders each model, with no language model involved, into three outputs for three users. The PlantUML class diagram (Fig.~\ref{fig:uml}) is for the modeller. The Python code skeleton is for the developer, with typed attributes and operation signatures whose documentation is the rule the model states. All eighteen generated skeletons import and instantiate every class. The interactive viewer is for the planner, who can select any element and read the milestone text that grounds it.
+
+\subsection{Multi-Agent Configuration}
+\label{sec:f-multi}
+
+The multi-agent configuration runs six agents in sequence. An analyst first reads the document, as in the analysis step of MetaGPT~\cite{Hong2024}. Four agents then populate the model one UML element type at a time, the decomposition NOMAD uses~\cite{Giannouris2025}, and a reviewer finally corrects the whole model, as in Self-Refine~\cite{Madaan2023}. Each agent receives the scaffold, the whole document, and every artifact produced so far. The examples below are from one pipeline run.
+
+\begin{enumerate}
+\item \emph{Analyst.} Returns a brief listing, for each milestone, the stakeholders, flight data, times, systems, and messages its text names and every rule it states.
+\item \emph{Class agent.} Proposes the classes and enumerations with package, stereotype, and definition.
+\item \emph{Attribute agent.} Adds typed attributes, such as \texttt{Flight.offBlockTime} of type \texttt{TimeQuantity}, and on \texttt{TimeQuantity} its value, accuracy, originator, and time of update.
+\item \emph{Operation agent.} Adds the calculations, checks, updates, and notifications the document describes, such as \texttt{Flight.calculateEIBT(eldt, taxiInTime)}, whose description states that the estimated in-block time is computed from the estimated landing time and the taxi-in time.
+\item \emph{Relationship agent.} Adds relationships, such as a generalization making \texttt{AircraftOperator} a kind of \texttt{CDMPartner}.
+\item \emph{Reviewer.} Returns a corrected whole model and alone may add, remove, merge, or move classes.
+\end{enumerate}
+
+The attribute, operation, and relationship agents return only the elements they add, which code merges into the model, so none of them can alter the class set and none rewrites the model it received. The order follows the UML metamodel~\cite{OMG2017}, in which a member must be owned by a class and an association needs both ends.
+
+\subsection{Single-Agent Configuration}
+\label{sec:f-single}
+
+The single-agent configuration is the control against which the pipeline is judged. It performs the whole task in one invocation, with the same scaffold, document, and output schema, and with a system prompt that joins the six role prompts as six steps to work through in order. Because neither configuration receives guidance the other lacks, a difference between them beyond run-to-run variation comes from splitting the work across agents. Splitting, however, has a side effect. Six invocations generate more text than one, a median of \pn{outtok:multi:median}k output tokens against \pn{outtok:single:median}k, and more text could improve a model by itself. A third configuration therefore runs the single agent at high reasoning effort, which generates as many output tokens as the pipeline (Table~\ref{tab:structure}).
+
+\subsection{Execution}
+\label{sec:f-exec}
+
+Every configuration runs \texttt{claude-sonnet-5} through the Claude Code command-line interface in headless mode, scripted from Python. The default system prompt is replaced by the role prompt, every tool but the structured-output mechanism is removed, and project and user configuration is disabled, leaving 716 tokens of injected context against 46,634 for a default invocation. The interface exposes no temperature, and reasoning effort is pinned to \texttt{medium} except in the high-effort configuration. Each configuration is run five times and the no-scaffold probe three times, eighteen models in all.
+
+\section{Evaluation}
+\label{sec:eval}
+
+\subsection{Design}
+\label{sec:e-design}
+
+A reference model, against which prior work scores generated class models~\cite{Chen2023, Giannouris2025}, is one modeller's reading of the document, so a model that reads the document correctly but differently is penalised, and building one for a manual is the expert effort the framework exists to reduce. The evaluation therefore scores every model against the document itself, in two directions. Recall asks whether each statement of the document is held by the model, and precision asks whether each element of the model is supported by the document.
+
+Grading is blind. Two researchers, independent of the framework's design, and two language models grade the same items, drawn at random from all eighteen models, and no grader sees which run or configuration produced an item or how any other grader graded it.
+
+The scaffold is specific enough that the scores could be measuring the prompt rather than the generation, and two controls address this. A scaffold-only model, built by a program from the scaffold and the manual's list of 69 abbreviations and defined terms, holds the six packages and one class per term, as much as can be built without reading the milestone text. A no-scaffold probe of three single-agent runs replaces the scaffold and the step-by-step instructions of Section~\ref{sec:f-single} with a three-sentence prompt but keeps the output schema, which still asks each class for a package, a stereotype, typed attributes, and operations. The probe therefore measures what the scaffold and the steps add beyond that form.
+
+\subsection{Claim Inventory}
+\label{sec:e-inventory}
+
+Recall needs a list of what the document states. The two researchers scrutinised every sentence of the sixteen tables and decided exhaustively which pieces of information it gives, each recorded as a claim tagged with the kind of element that would hold it, namely class, attribute, operation, relationship, or enumeration. To make the task tractable, \texttt{claude-opus-5} first proposed claims sentence by sentence, and the researchers accepted, corrected, or rejected every proposal and added 36 claims it had missed. On the two milestones both reviewed, their keep-or-reject decisions agreed on 91\% of claims. The resulting \pn{inv:active} claims were fixed before any recall item was graded and were not changed afterwards.
+
+\subsection{Grading}
+\label{sec:e-grading}
+
+Recall and precision are each measured on 200 items drawn uniformly with a fixed seed. A recall item pairs one claim with one generated model. A precision item pairs one element of a generated model with one milestone it cites, an attribute or operation citing those of its class, so an element is drawn in proportion to the milestones it cites. The researchers' grading pages show a recall item's claim in its milestone text beside the five model elements sharing most terms with it and the whole model, expanded and searchable, and a precision item's element beside the cited milestone's eight fields. The model graders are \texttt{claude-opus-5} and \texttt{claude-sonnet-5} at high reasoning effort, each receiving the researchers' rubric, the whole document, and for recall the whole model. Sampling keeps the grading within reach of two researchers, and all four graders grade the same items, so that each model grader can be compared with each researcher item by item.
+
+Every grade is 1, 0.5, or 0, the three-level credit of Chen et al.~\cite{Chen2023}. For recall, 1 means that an attribute, operation, parameter, enumeration literal, class, or relationship holds the claim; 0.5 that only a description or definition holds it; and 0 that nothing does. For precision, 1 means that the document states the element; 0.5 that it only implies it or that the element adds a condition the document does not give; and 0 that the document does not support it. Structure the scaffold prescribes, such as the originator and time of update of every time quantity, scores 1 when the document names the underlying thing. As a grade concerns a claim's subject rather than the conditions attached to it, the claim that the flight plan is resubmitted after a cancellation is held by a model that records when a flight plan is submitted. Where and how the model holds a claim is not graded either, so an operation that the document assigns to a milestone counts wherever the model places it.
+
+\subsection{Structure}
+\label{sec:e-structure}
+
+Three properties are computed by code from each whole model. \emph{Shared members on superclass} is the share of members common to two or more subclasses that the model declares once on their superclass~\cite{Fowler2004}. \emph{Redeclared members} are members declared on both a superclass and a subclass, the redundancy NOMAD reports~\cite{Giannouris2025}. \emph{Bare timestamps} are the manual's time quantities held as primitive attributes rather than as the time-quantity classes the scaffold prescribes, which loses each value's history and originator. Output tokens, time, and list-price cost are recorded per run.
+
+\subsection{Statistical Treatment}
+\label{sec:e-stats}
+
+A grader's recall or precision for a configuration or a kind is its mean grade over the items in it. Two configurations are compared by the difference of their means, with a percentile-bootstrap 95\% interval over 2,000 resamples. A difference is defined as significant when this interval excludes zero. A difference that is not significant is not thereby shown to be zero, and the upper end of its interval states how large it could still be. With about 55 items per configuration, a true difference of 0.12 between two configurations would be found significant with 80\% power, and a smaller one could go undetected.\footnote{With $n \approx 55$ items per five-run configuration and a standard deviation of the researchers' grades on scaffolded items $s \approx 0.23$, a configuration's mean has a 95\% half-width of $1.96\,s/\sqrt{n} \approx 0.06$, and the smallest difference between two configurations detected at 80\% power and $\alpha = 0.05$ is $(z_{0.975} + z_{0.80})\,s\sqrt{2/n} = (1.96 + 0.84) \times 0.23 \times \sqrt{2/55} \approx 0.12$.}
+
+Agreement between two graders is Gwet's AC2 with linear weights~\cite{Gwet2008}, chosen over Cohen's $\kappa$ because $\kappa$ falls towards zero when most grades are 1, even at high raw agreement~\cite{Feinstein1990}. The researcher pair is the reference against which each model grader's agreement is read, and a paired bootstrap over the common items gives the interval of the difference. A systematically generous grader, however, can agree closely while raising every score and shrinking the differences between configurations, so each grader's mean grade on the same items is compared as well, together with whether it marks down the items that both researchers marked down.
+
+\section{Results}
+\label{sec:results}
+
+% --- BEGIN inlined tables/grades.tex ---
+% Written by src/evaluate/paper_numbers.py; do not edit by hand.
+\begin{table}[t]
+\centering
+\caption{Mean grade of each grader, and its agreement with each researcher (Gwet's AC2, linear weights). A and B are the researchers, Op. (Opus) and Son. (Sonnet) the model graders. 95\% intervals are about $\pm$0.06 per configuration and $\pm$0.11 for the no-scaffold probe; the scaffold-only bound is by construction. Differences quoted in the text are computed before rounding.}
+\label{tab:grades}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{l r cccc r cccc}
+\toprule
+ & \multicolumn{5}{c}{Recall} & \multicolumn{5}{c}{Precision} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+ & $n$ & A & B & Op. & Son. & $n$ & A & B & Op. & Son. \\
+\midrule
+All items & 200 & 0.88 & 0.89 & 0.93 & 0.90 & 200 & 0.90 & 0.92 & 0.98 & 0.96 \\
+\midrule
+Multi-agent & 59 & 0.92 & 0.92 & 0.92 & 0.87 & 60 & 0.88 & 0.93 & 0.97 & 0.94 \\
+Single-agent & 53 & 0.90 & 0.90 & 0.98 & 0.92 & 51 & 0.94 & 0.92 & 0.99 & 0.96 \\
+Single, high & 53 & 0.93 & 0.94 & 0.94 & 0.92 & 57 & 0.89 & 0.89 & 0.96 & 0.96 \\
+No scaffold & 35 & 0.69 & 0.76 & 0.84 & 0.86 & 32 & 0.89 & 0.92 & 1.00 & 0.98 \\
+Scaffold only & -- & \multicolumn{4}{c}{$\le$0.23} & -- & \multicolumn{4}{c}{not sampled} \\
+\midrule
+Class & 29 & 0.97 & 0.93 & 0.98 & 0.98 & 37 & 0.96 & 0.95 & 0.97 & 0.99 \\
+Attribute & 41 & 0.84 & 0.90 & 0.85 & 0.82 & 79 & 0.83 & 0.92 & 0.96 & 0.93 \\
+Operation & 100 & 0.86 & 0.88 & 0.94 & 0.90 & 35 & 0.99 & 0.90 & 1.00 & 1.00 \\
+Relationship & 24 & 0.83 & 0.85 & 0.92 & 0.90 & 44 & 0.92 & 0.90 & 1.00 & 0.94 \\
+Enumeration & 6 & 1.00 & 1.00 & 1.00 & 1.00 & 5 & 0.90 & 1.00 & 1.00 & 1.00 \\
+\midrule
+AC2 with A & 200 & -- & 0.92 & 0.85 & 0.85 & 200 & -- & 0.84 & 0.91 & 0.91 \\
+AC2 with B & 200 & 0.92 & -- & 0.84 & 0.83 & 200 & 0.84 & -- & 0.89 & 0.87 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% --- END inlined tables/grades.tex ---
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  cls/.style={draw, rectangle split, rectangle split parts=3, rectangle split part fill={gray!15,white,white}, rectangle split part align={center,left,left}, inner sep=2pt, font=\fontsize{6.5}{7.5}\selectfont\sffamily, anchor=north},
+  hdr/.style={draw, fill=gray!15, inner sep=2pt, font=\fontsize{6.5}{7.5}\selectfont\sffamily, anchor=north},
+  gen/.style={-{Triangle[open, length=5pt, width=6pt]}, semithick},
+  asc/.style={semithick},
+  ml/.style={font=\fontsize{6}{7}\selectfont\sffamily, inner sep=1pt},
+  note/.style={font=\fontsize{6}{7}\selectfont\itshape\sffamily, inner sep=1pt}
+]
+\node[cls] (partner) at (1.3,0) {\hd{entity}{AirportCDMPartner}\nodepart{second}\mb{partnerId: String\\name: String}\nodepart{third}\mb{\strut}};
+\node[hdr] (ao) at (1.3,-2.95) {\hd{entity}{AircraftOperator}};
+\draw[gen] (ao.north) -- (partner.south);
+\node[note, anchor=north west] at ([yshift=-2pt]ao.south west) {and 4 other partners};
+\node[cls] (tq) at (6.4,0) {\hd{entity}{TimeQuantity}\nodepart{second}\mb{value: DateTime\\originator: AirportCDMPartner\\timeOfUpdate: DateTime\\accuracy: String}\nodepart{third}\mb{appendValue(newValue: DateTime,\\\quad originator: AirportCDMPartner)}};
+\draw[asc] (tq.west |- partner.text split) -- node[ml, above]{$\blacktriangleleft$ originated by} node[ml, below, pos=0.1]{*} node[ml, below, pos=0.9]{1} (partner.east |- partner.text split);
+\foreach \n/\x in {TOBT/4.7, ALDT/5.85, EXIT/7.0, EIBT/8.15}
+  \node[hdr] (\n) at (\x,-2.95) {\hd{entity}{\n}};
+\draw[semithick] (TOBT.north) -- ++(0,0.2) coordinate (b1) (EIBT.north) -- ++(0,0.2) coordinate (b2) (ALDT.north) -- ++(0,0.2) (EXIT.north) -- ++(0,0.2);
+\draw[semithick] (b1) -- (b2);
+\draw[gen] (tq.south |- b1) -- (tq.south);
+\node[note, anchor=north west] at ([yshift=-2pt]TOBT.south west) {and 15 other time quantities};
+\draw[asc] (ao.east) -- node[ml, above]{provides} node[ml, below, pos=0.1]{1} node[ml, below, pos=0.9]{*} (TOBT.west);
+\node[cls] (flight) at (11.9,0) {\hd{entity}{Flight}\nodepart{second}\mb{flightId: String\\operationalStatus: FlightOperationalStatus\\regulated: Boolean\\tobt: TOBT\\aldt: ALDT\\exit: EXIT\\eibt: EIBT\\\textit{and 16 more attributes}}\nodepart{third}\mb{\strut}};
+\node[cls] (ms) at (18.2,0) {\hd{control}{Milestone}\nodepart{second}\mb{trigger: String\\newOperationalStatus: FlightOperationalStatus\\accuracy: String}\nodepart{third}\mb{changeOperationalStatus(flight: Flight)}};
+\draw[asc] (ms.west |- ms.text split) -- node[ml, above]{$\blacktriangleleft$ processes} node[ml, below, pos=0.1]{1} node[ml, below, pos=0.9]{*} (flight.east |- ms.text split);
+\node[cls] (landed) at (18.2,-2.45) {\hd{control}{LandedMilestone}\nodepart{second}\mb{\strut}\nodepart{third}\mb{checkTOBTConsistency(flight: Flight): Boolean\\calculateEIBT(aldt: ALDT, exit: EXIT): DateTime\\informNetworkOperationsIfTolerated(flight: Flight)}};
+\draw[gen] (landed.north) -- (ms.south);
+\node[note, anchor=north west] at ([yshift=-2pt]landed.south west) {and 15 other milestones};
+\end{tikzpicture}}
+\caption{Excerpt of the model from one single-agent run (\texttt{single/run\_01}). Names, types, and multiplicities are as generated, and \texttt{void} return types are omitted. A filled triangle gives the direction in which an association's name is read.}
+\label{fig:uml}
+\end{figure*}
+
+\subsection{What a Scaffolded Model Holds}
+\label{sec:r-hold}
+
+Graded by the two researchers, the three scaffolded configurations reach a recall of \pn{recall:researchers:scaffolded:min} to \pn{recall:researchers:scaffolded:max} and a precision of \pn{precision:researchers:scaffolded:min} to \pn{precision:researchers:scaffolded:max} (Table~\ref{tab:grades}). Their structure is also what software needs (Fig.~\ref{fig:uml}). Every scaffolded configuration uses inheritance, declaring a median share of \pn{S1:multi:median} to \pn{S1:singlehigh:median} of the members that subclasses have in common once on their superclass, and no scaffolded run holds more than \pn{S3:scaffolded:max} of the manual's times as bare timestamps (Table~\ref{tab:structure}).
+
+% --- BEGIN inlined tables/structure.tex ---
+% Written by src/evaluate/paper_numbers.py; do not edit by hand.
+\begin{table}[t]
+\centering
+\caption{Structure and cost per run, median over the runs of each configuration. Cost is the provider's list-price estimate.}
+\label{tab:structure}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l cccc}
+\toprule
+ & Multi & Single & High & No scaf. \\
+\midrule
+Classes & 54 & 49 & 54 & 13 \\
+Attributes & 54 & 37 & 42 & 55 \\
+Operations & 60 & 54 & 74 & 18 \\
+Shared members on superclass & 0.67 & 0.75 & 0.79 & -- \\
+Times as bare timestamps & 0 & 1 & 1 & 23 \\
+Output tokens (k) & 108 & 40 & 108 & 18 \\
+Minutes & 13 & 5 & 14 & 2 \\
+Cost (US\$) & 1.76 & 0.55 & 1.17 & 0.26 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% --- END inlined tables/structure.tex ---
+
+What the models miss lies in their members rather than in their classes. Over all sampled items, the probe's included, the researchers' recall of classes is \pn{recall:B:class} to \pn{recall:A:class}, whereas it is \pn{recall:A:attribute} to \pn{recall:B:attribute} for attributes, \pn{recall:A:operation} to \pn{recall:B:operation} for operations, and \pn{recall:A:relationship} to \pn{recall:B:relationship} for relationships. The misses, moreover, are not scattered. The recall items that both researchers marked down are mostly of two kinds, namely where a datum comes from, such as a time provided by the aircraft operator or ground handler, and an action of a partner, such as air traffic control refining the pre-departure sequence. The models keep these in descriptions, which the rubric grades 0.5. What the models write, by contrast, is rarely wrong. Operation precision is at least \pn{precision:B:operation} for both researchers, so the rules the models state are largely the document's. Attribute precision is \pn{precision:A:attribute} for researcher A and \pn{precision:B:attribute} for researcher B, and most of researcher A's deductions fall on bookkeeping attributes the scaffold prescribes, such as identifiers and times of update, rather than on statements the document contradicts. Because a precision item is drawn in proportion to the milestones its element cites, these figures weight widely cited elements more, and weighting every element equally raises the researchers' precision on the scaffolded models to \pn{precisionw:A:scaffolded} and \pn{precisionw:B:scaffolded}.
+
+\subsection{What Decides Quality}
+\label{sec:r-decide}
+
+The two factors the study varies behave differently. Removing the scaffold and the step-by-step instructions lowers recall by \pn{diff:recall:scaffolded-noscaffold:A} for researcher A and \pn{diff:recall:scaffolded-noscaffold:B} for researcher B, compared with the three scaffolded configurations pooled, and both differences are significant. Splitting the work across agents, by contrast, changes nothing that the samples detect. No difference among the three scaffolded configurations is significant, for any grader on either metric, and the largest, \pn{gap:scaffolded:max}, is half the 0.12 that the samples detect with 80\% power.
+
+The effect lies in what the models contain. Precision does not fall in the probe, so its models hold less of the document rather than stating it wrongly. Table~\ref{tab:structure} shows what is lost. The probe's models have a median of \pn{classes:noscaffold:median} classes and \pn{ops:noscaffold:median} operations, against \pn{classes:single:median} and \pn{ops:single:median} for the scaffolded single agent, and they hold \pn{S3:noscaffold:median} of the manual's times as bare timestamps and declare no generalization. The scaffold alone, however, reaches about a quarter of that recall. The scaffold-only control holds classes and nothing else, so only the \pn{bound:scaffoldonly:held} class and enumeration claims of \pn{inv:active} could score against it, a recall of at most \pn{bound:scaffoldonly:recall}.
+
+The pipeline's clearest effect is on cost. It costs \pn{costratio:multi:single} times as much per run as a single agent and takes \pn{minutes:multi:median} minutes against \pn{minutes:single:median}. The high-effort single agent matches the pipeline's output tokens at two-thirds of its cost, again without a significant gain. The pipeline also introduced one structural defect. In one pipeline run, \pn{S2:multi:max} subclasses of \texttt{TimeQuantity} each repeat an attribute that \texttt{TimeQuantity} already declares, \texttt{accuracy} in 11 of them. The attribute agent gave each time class these attributes before any inheritance existed. When the relationship agent later made those classes subclasses of \texttt{TimeQuantity}, the reviewer left the copies in place. No single-agent run repeats an inherited attribute.
+
+\subsection{Whether a Model Grader Can Replace a Person}
+\label{sec:r-graders}
+
+Had the language models graded alone, the study would have understated the probe's loss. Against the researchers' loss of \pn{diff:recall:scaffolded-noscaffold:B} and \pn{diff:recall:scaffolded-noscaffold:A}, \texttt{claude-opus-5} measures \pn{diff:recall:scaffolded-noscaffold:opus}, which is significant, and \texttt{claude-sonnet-5} \pn{diff:recall:scaffolded-noscaffold:sonnet}, which is not significant and is under half the 0.12 the samples detect. On precision, each model grader agrees with each researcher at AC2 \pn{actwo:precision:B-sonnet} to \pn{actwo:precision:A-opus}, and the researchers agree with each other at \pn{actwo:precision:A-B} (Table~\ref{tab:grades}). On recall, the researchers agree at \pn{actwo:recall:A-B}, and each model grader agrees with each researcher \pn{agreediff:recall:min} to \pn{agreediff:recall:max} less, with paired intervals that exclude zero.
+
+The reason is that the researchers agree on which claims are missing and the model graders do not. On \pn{jointdown:recall:n} items, both researchers graded the claim 0.5 or 0, finding it only described or missing, whereas \texttt{claude-opus-5} graded \pn{jointdown:recall:opusfull} of those same items and \texttt{claude-sonnet-5} \pn{jointdown:recall:sonnetfull} as 1, finding the claim held. Typically the model grader assembled the claim from related elements, for example reading a flight-status literal \texttt{SEQUENCED} as the claim that the flight is introduced into the pre-departure sequence.
+
+On precision, by contrast, the researchers rarely agree on what to mark down. Researcher A graded \pn{down:precision:A} elements below 1 and researcher B \pn{down:precision:B}, but only \pn{jointdown:precision:n} were the same element. The model graders are generous here too, averaging \pn{precision:sonnet:all} and \pn{precision:opus:all} against \pn{precision:A:all} and \pn{precision:B:all}, yet a grader that marks down less loses little agreement with two researchers whose own deductions seldom coincide. Their high agreement on precision therefore does not show that they find the same faults. Of the 9 elements that both researchers marked down, \texttt{claude-opus-5} marked down 2 and \texttt{claude-sonnet-5} 3, so on its own a model grader gives an optimistic estimate of precision.
+
+The generosity on recall is concentrated in the weakest models. The model graders' mean recall differs from each researcher's by \pn{gen:recall:scaffolded:min} to \pn{gen:recall:scaffolded:max} on the scaffolded runs, against \pn{gen:recall:noscaffold:min} to \pn{gen:recall:noscaffold:max} on the no-scaffold probe, which has the most missing claims to assemble from nearby elements. The model graders therefore understate the probe's loss.
+
+\section{Discussion}
+\label{sec:discussion}
+
+The results show that a class model of A-CDM, which an implementer would otherwise derive from the manual's prose by hand, can be derived automatically and checked against the manual. One scaffolded agent, in \pn{minutes:single:median} minutes and for US\$\pn{cost:single:median} at list price, returns a model with a recall and a precision of about 0.9 that keeps all but at most three of the manual's times as classes with their history; states the document's rules as typed operations; and, in most runs, places milestones, stakeholders, and times under shared superclasses. With it, the work shifts from deriving the model to reviewing one whose every element links to the milestone text that grounds it. That review is still needed, however, because the researchers did not award a full score to about one element in seven. The review should look first at where data comes from and at the actions of partners.
+
+That result depends on the instructions, and the likely reason is that they state what software needs and the document leaves unsaid. The manual says which times exist, but not that each should keep its successive values and their originators. Given that convention, which only the scaffold states, the language model applies it to nearly every time, and without the instructions the same language model writes bare timestamps, declares no inheritance, and holds less of the document. Most of the scaffold, namely the software purpose and the conventions of Larman~\cite{Larman2004}, Fowler~\cite{Fowler2004}, and Jacobson~\cite{Jacobson1992}, is independent of A-CDM, and the rest, the six packages, the placement rules, and the two facts about the manual's form, is what a domain expert would restate for another document.
+
+Splitting the work across agents, in contrast, adds cost and, in one run out of five, the failure NOMAD reports~\cite{Giannouris2025}, which a single agent avoids by placing members and inheritance in one pass. Anthropic's guidance on multi-agent systems expects several agents to outperform one under three conditions, namely protected contexts, parallel subtasks, and narrow specialisation~\cite{Phillips2026}. Here a document of 3,900 words fits one context, the pipeline's steps are sequential, and the single agent receives the same specialised instructions as ordered steps. Decomposition may therefore still pay on documents too long for one context or with agents that run in parallel, two cases that this study did not test.
+
+For evaluation, the model graders depart from the researchers differently on the two metrics. On recall they accept a claim once related elements together suggest it, whereas the researchers require the information itself. Because the weakest models leave the most claims to assemble, this generosity shrinks the differences between configurations. On precision they pass most of the elements that both researchers mark down. This agrees with the finding that language model graders must be validated against people task by task~\cite{Bavaresco2025} and are improved by routing part of the items to people~\cite{Wang2024Fair}. Human grading was by far the most expensive step of this evaluation, taking each researcher about \pn{hours:min} to \pn{hours:max} hours per metric, whereas the model graders graded all 400 items for about US\$\pn{judgecost:total} in \pn{judgeminutes:total} minutes. Only the researchers' grades, however, revealed the model graders' generosity. A practical protocol therefore lets a model grader screen every element and claim, and spends human effort on a sample of both.
+
+Set beside prior work, the largest change is in relationships. In Chen et al.'s sheets~\cite{Chen2023}, GPT-4's association F1 of 0.25 to 0.34 is far below its class F1 of 0.67 to 0.76, whereas here the researchers' recall for relationships, \pn{recall:A:relationship} to \pn{recall:B:relationship}, is close to that for classes, \pn{recall:B:class} to \pn{recall:A:class}. The metrics differ, however, and newer foundation models such as \texttt{claude-sonnet-5} likely account for much of the change.
+
+These findings have bounds that further work can widen. The study uses one document and one generator, and its model graders come from the generator's family, one of them the generator's own model and the other the drafter of the claim inventory. Evaluators can favour their own generations~\cite{Panickssery2024}, and although the researchers' grades on every item check this, a heterogeneous panel~\cite{Verga2024, Talukder2026} would reduce the concern further. The 95\% intervals of the pipeline's difference from either single agent still admit a gain of up to \pn{gainbound:multi}, so the study shows only that decomposition does not improve the model by more than that, which at \pn{costratio:multi:single} times the cost is enough to prefer the single agent on a document of this size. The saving to an engineer who starts from the generated model is argued here rather than measured.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+A single language model agent, given a minimal scaffold whose every element traces to a citable convention or to a domain expert, derives an implementable class model of the EUROCONTROL A-CDM milestone document in minutes, with typed attributes, operations that carry the document's rules, and inheritance. Graded blind by two researchers against the document, the scaffolded models reach a recall of \pn{recall:researchers:scaffolded:min} to \pn{recall:researchers:scaffolded:max} and a precision of \pn{precision:researchers:scaffolded:min} to \pn{precision:researchers:scaffolded:max}. That quality depends on the scaffold and the step-by-step instructions, which state the conventions software needs, while splitting the same task across six agents raises the cost \pn{costratio:multi:single}-fold without a significant gain. For an airport operator implementing A-CDM, a simulation developer, or a standards body extending FIXM, the model is a starting point whose every element traces to the manual. The approach goes beyond prior class-model studies by applying generation to an operational document and scoring operations, with an evaluation that needs no reference model and in which humans grade a sample of both recall and precision. Future work should separate the scaffold from the step-by-step instructions in a factorial ablation, test other documents, generators, and a parallel pipeline, and bootstrap over runs as well as items. It should also grade each rule's triggering conditions and owner, measure the effort of correcting a generated model and the accuracy of code built from it, and score the time quantities against the A-CDM extension to FIXM. Combined with the process extraction of our prior work~\cite{Teo2026}, one pass over a manual would yield both its class model and its process model.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

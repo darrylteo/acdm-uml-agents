@@ -1,0 +1,70 @@
+{
+ "added": {
+  "value": "36",
+  "passage": "added 36 claims it had missed"
+ },
+ "keepagree": {
+  "value": "91%",
+  "passage": "their keep-or-reject decisions agreed on 91\\% of claims"
+ },
+ "accuracycopies": {
+  "value": "11",
+  "passage": "\\texttt{accuracy} in 11 of them"
+ },
+ "docwords": {
+  "value": "3,900",
+  "passage": "a document of 3,900 words fits one context"
+ },
+ "bothdown:precision": {
+  "value": "9",
+  "passage": "Of the 9 elements that both researchers marked down"
+ },
+ "bothdown:opus": {
+  "value": "2",
+  "passage": "\\texttt{claude-opus-5} marked down 2 and \\texttt{claude-sonnet-5} 3"
+ },
+ "bothdown:sonnet": {
+  "value": "3",
+  "passage": "\\texttt{claude-opus-5} marked down 2 and \\texttt{claude-sonnet-5} 3"
+ },
+ "items:all": {
+  "value": "400",
+  "passage": "graded all 400 items"
+ },
+ "runs:per": {
+  "value": "5",
+  "passage": "Each configuration is run five times"
+ },
+ "milestones": {
+  "value": "16",
+  "passage": "sixteen milestone tables"
+ },
+ "fields": {
+  "value": "8",
+  "passage": "Each milestone is specified by the same eight fields"
+ },
+ "detect": {
+  "value": "0.12",
+  "passage": "half the 0.12 that the samples detect with 80\\% power"
+ },
+ "chen:assoc": {
+  "value": "0.25 to 0.34",
+  "passage": "GPT-4's association F1 of 0.25 to 0.34"
+ },
+ "oneinseven": {
+  "value": "one element in seven",
+  "passage": "about one element in seven"
+ },
+ "exercise": {
+  "value": "8 to 25",
+  "passage": "exercises of 8 to 25 elements"
+ },
+ "runs:probe": {
+  "value": "3",
+  "passage": "the no-scaffold probe three times"
+ },
+ "detect:power": {
+  "value": "80%",
+  "passage": "half the 0.12 that the samples detect with 80\\% power"
+ }
+}
