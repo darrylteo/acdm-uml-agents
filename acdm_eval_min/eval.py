@@ -16,8 +16,8 @@ never show it to the grader.
 Recall is graded on the paper's claim inventory: the 326 claims of data.json, drawn from every sentence of the
 document and decided by two reviewers.
 
-The code below the line 'copied from the paper' is the paper's own (src/evaluate/match.py, paths.py, sample.py,
-commit 09f8962), copied function by function with module prefixes removed. Do not edit it.
+The code below the line 'copied from the paper' is the paper's own (src/evaluate/match.py, paths.py and
+sample.py in this repository), copied function by function with module prefixes removed. Do not edit it.
 """
 import argparse
 import hashlib
@@ -377,7 +377,7 @@ def rel_path(r: dict) -> str:
 
 def elements(model: dict) -> list[dict]:
     """Every scorable element with its path, kind, citations, and display content.
-    Attributes and operations inherit their class's citations (PROTOCOL.md Section 5)."""
+    Attributes and operations inherit their class's citations (src/evaluate/paths.py)."""
     out = []
     for c in model.get("classes", []):
         cites = list(c.get("source_milestones", []))
@@ -526,7 +526,7 @@ def display_label(e: dict) -> str:
 
 
 def rank_candidates(claim: dict, model: dict, k: int = POOL_LEXICAL) -> list[str]:
-    """The k elements of the model most likely to hold the claim (PROTOCOL.md Section 7).
+    """The k elements of the model most likely to hold the claim (src/evaluate/sample.py).
 
     The claim's text is cut into terms, one per word, an abbreviation's expansion held together as one
     term ('ATC' is {air, traffic, control} and hits only where all three appear); stopwords, modal verbs

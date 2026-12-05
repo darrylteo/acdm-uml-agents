@@ -1,113 +1,124 @@
 @startuml
+top to bottom direction
 skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 30
+skinparam ranksep 40
+skinparam class {
+  BackgroundColor<<entity>> #F1F8E9
+  BackgroundColor<<boundary>> #E3F2FD
+  BackgroundColor<<control>> #FFF3E0
+  BorderColor #555555
+}
+skinparam packageStyle rectangle
 hide empty members
 
 package "Stakeholders" {
-  class AirNavigationServiceProvider <<entity>> {
+  class AirNavigationServiceProvider << (E,#C8E6C9) entity >> [[{Air Navigation Service Provider}]] {
   }
-  class AircraftOperator <<entity>> {
+  class AircraftOperator << (E,#C8E6C9) entity >> [[{Aircraft Operator}]] {
   }
-  class ApproachControlUnit <<entity>> {
+  class ApproachControlUnit << (E,#C8E6C9) entity >> [[{Approach Control Unit}]] {
   }
-  class AirTrafficControl <<entity>> {
+  class AirTrafficControl << (E,#C8E6C9) entity >> [[{Air Traffic Control}]] {
   }
-  class GroundHandler <<entity>> {
+  class GroundHandler << (E,#C8E6C9) entity >> [[{Ground Handler}]] {
   }
-  class AerodromeControlTower <<entity>> {
+  class AerodromeControlTower << (E,#C8E6C9) entity >> [[{Aerodrome Control Tower}]] {
   }
 }
 
 package "Flights" {
-  class ArrivalManager <<entity>> {
+  class ArrivalManager << (E,#C8E6C9) entity >> [[{Arrival Manager}]] {
   }
-  class CollaborativeDecisionMaking <<entity>> {
+  class CollaborativeDecisionMaking << (E,#C8E6C9) entity >> [[{Collaborative Decision Making}]] {
   }
-  class DepartureManager <<entity>> {
+  class DepartureManager << (E,#C8E6C9) entity >> [[{Departure Manager}]] {
   }
-  class FlightInformationRegion <<entity>> {
+  class FlightInformationRegion << (E,#C8E6C9) entity >> [[{Flight Information Region}]] {
   }
-  class FiledFlightPlan <<entity>> {
+  class FiledFlightPlan << (E,#C8E6C9) entity >> [[{Filed Flight Plan}]] {
   }
-  class Passengers <<entity>> {
+  class Passengers << (E,#C8E6C9) entity >> [[{Passengers}]] {
   }
-  class ReadyStatus <<entity>> {
+  class ReadyStatus << (E,#C8E6C9) entity >> [[{Ready status}]] {
   }
-  class ReplacementFlightPlan <<entity>> {
+  class ReplacementFlightPlan << (E,#C8E6C9) entity >> [[{Replacement Flight Plan}]] {
   }
-  class RepetitiveFlightPlan <<entity>> {
+  class RepetitiveFlightPlan << (E,#C8E6C9) entity >> [[{Repetitive Flight Plan}]] {
   }
-  class Runway <<entity>> {
+  class Runway << (E,#C8E6C9) entity >> [[{Runway}]] {
   }
-  class TerminalManoeuvringArea <<entity>> {
+  class TerminalManoeuvringArea << (E,#C8E6C9) entity >> [[{Terminal Manoeuvring Area}]] {
   }
 }
 
 package "Timings" {
-  class ActualCommenceOfGroundHandlingTime <<entity>> {
+  class ActualCommenceOfGroundHandlingTime << (E,#C8E6C9) entity >> [[{Actual Commence of Ground Handling Time}]] {
   }
-  class ActualEndOfGroundHandlingTime <<entity>> {
+  class ActualEndOfGroundHandlingTime << (E,#C8E6C9) entity >> [[{Actual End of Ground handling Time}]] {
   }
-  class ActualGroundHandlingTime <<entity>> {
+  class ActualGroundHandlingTime << (E,#C8E6C9) entity >> [[{Actual Ground Handling Time}]] {
   }
-  class ActualInBlockTime <<entity>> {
+  class ActualInBlockTime << (E,#C8E6C9) entity >> [[{Actual In-Block Time}]] {
   }
-  class ActualLandingTime <<entity>> {
+  class ActualLandingTime << (E,#C8E6C9) entity >> [[{Actual Landing Time}]] {
   }
-  class ActualOffBlockTime <<entity>> {
+  class ActualOffBlockTime << (E,#C8E6C9) entity >> [[{Actual Off-Block Time}]] {
   }
-  class ActualReadyTime <<entity>> {
+  class ActualReadyTime << (E,#C8E6C9) entity >> [[{Actual Ready Time}]] {
   }
-  class ActualStartUpApprovalTime <<entity>> {
+  class ActualStartUpApprovalTime << (E,#C8E6C9) entity >> [[{Actual Start Up Approval Time}]] {
   }
-  class ActualStartBoardingTime <<entity>> {
+  class ActualStartBoardingTime << (E,#C8E6C9) entity >> [[{Actual Start Boarding Time}]] {
   }
-  class ActualStartUpRequestTime <<entity>> {
+  class ActualStartUpRequestTime << (E,#C8E6C9) entity >> [[{Actual Start Up Request Time}]] {
   }
-  class ActualTimeOfArrival <<entity>> {
+  class ActualTimeOfArrival << (E,#C8E6C9) entity >> [[{Actual Time of Arrival}]] {
   }
-  class ActualTimeOfDeparture <<entity>> {
+  class ActualTimeOfDeparture << (E,#C8E6C9) entity >> [[{Actual Time of Departure}]] {
   }
-  class ActualTakeOffTime <<entity>> {
+  class ActualTakeOffTime << (E,#C8E6C9) entity >> [[{Actual Take Off Time}]] {
   }
-  class ActualTurnRoundTime <<entity>> {
+  class ActualTurnRoundTime << (E,#C8E6C9) entity >> [[{Actual Turn-round Time}]] {
   }
-  class ActualTaxiInTime <<entity>> {
+  class ActualTaxiInTime << (E,#C8E6C9) entity >> [[{Actual Taxi-In Time}]] {
   }
-  class ActualTaxiOutTime <<entity>> {
+  class ActualTaxiOutTime << (E,#C8E6C9) entity >> [[{Actual Taxi-Out Time}]] {
   }
-  class CalculatedTakeOffTime <<entity>> {
+  class CalculatedTakeOffTime << (E,#C8E6C9) entity >> [[{Calculated Take Off Time}]] {
   }
-  class EstimatedInBlockTime <<entity>> {
+  class EstimatedInBlockTime << (E,#C8E6C9) entity >> [[{Estimated In-Block Time}]] {
   }
-  class EstimatedLandingTime <<entity>> {
+  class EstimatedLandingTime << (E,#C8E6C9) entity >> [[{Estimated Landing Time}]] {
   }
-  class EstimatedOffBlockTime <<entity>> {
+  class EstimatedOffBlockTime << (E,#C8E6C9) entity >> [[{Estimated Off-Block Time}]] {
   }
-  class EstimatedTakeOffTime <<entity>> {
+  class EstimatedTakeOffTime << (E,#C8E6C9) entity >> [[{Estimated Take Off Time}]] {
   }
-  class EstimatedTurnRoundTime <<entity>> {
+  class EstimatedTurnRoundTime << (E,#C8E6C9) entity >> [[{Estimated Turn-round Time}]] {
   }
-  class EstimatedTaxiInTime <<entity>> {
+  class EstimatedTaxiInTime << (E,#C8E6C9) entity >> [[{Estimated Taxi-In Time}]] {
   }
-  class EstimatedTaxiOutTime <<entity>> {
+  class EstimatedTaxiOutTime << (E,#C8E6C9) entity >> [[{Estimated Taxi-Out Time}]] {
   }
-  class MinimumTurnRoundTime <<entity>> {
+  class MinimumTurnRoundTime << (E,#C8E6C9) entity >> [[{Minimum Turn-round Time}]] {
   }
-  class ScheduledInBlockTime <<entity>> {
+  class ScheduledInBlockTime << (E,#C8E6C9) entity >> [[{Scheduled In-Block Time}]] {
   }
-  class ScheduledOffBlockTime <<entity>> {
+  class ScheduledOffBlockTime << (E,#C8E6C9) entity >> [[{Scheduled Off-Block Time}]] {
   }
-  class ScheduledTurnRoundTime <<entity>> {
+  class ScheduledTurnRoundTime << (E,#C8E6C9) entity >> [[{Scheduled Turn-round Time}]] {
   }
-  class TargetLandingTime <<entity>> {
+  class TargetLandingTime << (E,#C8E6C9) entity >> [[{Target Landing Time}]] {
   }
-  class TargetOffBlockTime <<entity>> {
+  class TargetOffBlockTime << (E,#C8E6C9) entity >> [[{Target Off-Block Time}]] {
   }
-  class TargetStartUpApprovalTime <<entity>> {
+  class TargetStartUpApprovalTime << (E,#C8E6C9) entity >> [[{Target Start Up Approval Time}]] {
   }
-  class TargetTakeOffTime <<entity>> {
+  class TargetTakeOffTime << (E,#C8E6C9) entity >> [[{Target Take Off Time}]] {
   }
-  class VariableTaxiTime <<entity>> {
+  class VariableTaxiTime << (E,#C8E6C9) entity >> [[{Variable Taxi Time}]] {
   }
 }
 
@@ -115,47 +126,57 @@ package "Milestones" {
 }
 
 package "Systems" {
-  class AdvancedSurfaceMovementGuidanceAndControlSystem <<boundary>> {
+  class AdvancedSurfaceMovementGuidanceAndControlSystem << (B,#BBDEFB) boundary >> [[{Advanced Surface Movement Guidance and Control System}]] {
   }
-  class AircraftCommunicationsAddressingAndReportingSystem <<boundary>> {
+  class AircraftCommunicationsAddressingAndReportingSystem << (B,#BBDEFB) boundary >> [[{Aircraft Communications Addressing and Reporting System}]] {
   }
-  class AreaControlCentre <<boundary>> {
+  class AreaControlCentre << (B,#BBDEFB) boundary >> [[{Area Control Centre}]] {
   }
-  class AirportCdmInformationSharingPlatform <<boundary>> {
+  class AirportCdmInformationSharingPlatform << (B,#BBDEFB) boundary >> [[{Airport CDM Information Sharing Platform}]] {
   }
-  class EnhancedTacticalFlowManagementSystem <<boundary>> {
+  class EnhancedTacticalFlowManagementSystem << (B,#BBDEFB) boundary >> [[{Enhanced Tactical Flow Management System}]] {
   }
-  class IntegratedInitialFlightPlanProcessingSystem <<boundary>> {
+  class IntegratedInitialFlightPlanProcessingSystem << (B,#BBDEFB) boundary >> [[{Integrated Initial Flight Plan Processing System}]] {
   }
-  class NetworkManagementOperationsCentre <<boundary>> {
+  class NetworkManagementOperationsCentre << (B,#BBDEFB) boundary >> [[{Network Management Operations Centre}]] {
   }
-  class SecondarySurveillanceRadar <<boundary>> {
+  class SecondarySurveillanceRadar << (B,#BBDEFB) boundary >> [[{Secondary Surveillance Radar}]] {
   }
 }
 
 package "Messages" {
-  class AtcDeparturePlanningInformationMessage <<boundary>> {
+  class AtcDeparturePlanningInformationMessage << (B,#BBDEFB) boundary >> [[{ATC Departure Planning Information message}]] {
   }
-  class CancelDeparturePlanningInformationMessage <<boundary>> {
+  class CancelDeparturePlanningInformationMessage << (B,#BBDEFB) boundary >> [[{Cancel Departure Planning Information message}]] {
   }
-  class DeparturePlanningInformationMessage <<boundary>> {
+  class DeparturePlanningInformationMessage << (B,#BBDEFB) boundary >> [[{Departure Planning Information message}]] {
   }
-  class EarlyDeparturePlanningInformationMessage <<boundary>> {
+  class EarlyDeparturePlanningInformationMessage << (B,#BBDEFB) boundary >> [[{Early Departure Planning Information message}]] {
   }
-  class FlightUpdateMessage <<boundary>> {
+  class FlightUpdateMessage << (B,#BBDEFB) boundary >> [[{Flight Update Message}]] {
   }
-  class MovementMessage <<boundary>> {
+  class MovementMessage << (B,#BBDEFB) boundary >> [[{Movement message}]] {
   }
-  class ReadyMessage <<boundary>> {
+  class ReadyMessage << (B,#BBDEFB) boundary >> [[{Ready message}]] {
   }
-  class SlotAllocationMessage <<boundary>> {
+  class SlotAllocationMessage << (B,#BBDEFB) boundary >> [[{Slot Allocation Message}]] {
   }
-  class SlotCancellationMessage <<boundary>> {
+  class SlotCancellationMessage << (B,#BBDEFB) boundary >> [[{Slot Cancellation message}]] {
   }
-  class SlotRevisionMessage <<boundary>> {
+  class SlotRevisionMessage << (B,#BBDEFB) boundary >> [[{Slot Revision Message}]] {
   }
-  class TargetDeparturePlanningInformationMessage <<boundary>> {
+  class TargetDeparturePlanningInformationMessage << (B,#BBDEFB) boundary >> [[{Target Departure Planning Information message}]] {
   }
 }
 
+
+legend right
+  |= Notation |= Meaning |
+  | A --|> B | A is a subclass of B (generalization); B drawn above A |
+  | A -- B | association; end labels are multiplicities (1, 0..1, *, 1..*) |
+  | A *-- B | composition: B is a part of A |
+  | A o-- B | aggregation: B is grouped by A |
+  | A ..> B | dependency: A uses B |
+  | (E) (B) (C) | entity, boundary, control (Jacobson) |
+endlegend
 @enduml

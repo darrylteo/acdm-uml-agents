@@ -113,4 +113,11 @@ A partly graded export can be scored too. The items are in random order, so the 
 
 ## Faithful to the paper
 
-Run on the paper's 18 models, `pages` draws the paper's exact 200 + 200 items, and `score` on a paper grader's exports prints that grader's published precision and recall. The sampling and matching code in `eval.py`, below the line "copied from the paper", is the paper's own. Do not edit it, `data.json` or `grade_page.html`, or the results stop being comparable with the paper's.
+Run on the paper's 18 models, `pages` draws the paper's exact 200 + 200 items, and `score` on a paper grader's exports prints that grader's published precision and recall. The draw depends on the order in which the models are given, so name the four configurations in the paper's order, multi, single, single_high, noscaffold, as below. A single pattern such as `../src/runs/*/run_*/model.json` sorts them alphabetically and draws a different sample.
+
+```
+python eval.py pages --grader check "../src/runs/multi/run_*/model.json" "../src/runs/single/run_*/model.json" "../src/runs/single_high/run_*/model.json" "../src/runs/noscaffold/run_*/model.json"
+python eval.py score ../src/evaluate/graders/grades_precision_grader_A.json ../src/evaluate/graders/grades_recall_grader_A.json
+```
+
+The paper's grade files predate the sample check, so `score` cannot tell when they are scored against a different sample; check that the per-configuration counts are 60, 51, 57 and 32 for precision and 59, 53, 53 and 35 for recall. The mean grades then equal Table I, and the intervals agree with the paper's to within about 0.01, because the two scripts take their bootstrap draws from the seeded generator in a different order. The sampling and matching code in `eval.py`, below the line "copied from the paper", is the paper's own. Do not edit it, `data.json` or `grade_page.html`, or the results stop being comparable with the paper's.

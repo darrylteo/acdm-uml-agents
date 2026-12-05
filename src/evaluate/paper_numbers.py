@@ -299,7 +299,7 @@ def main():
     a = ["% Written by src/evaluate/paper_numbers.py; do not edit by hand.",
          "\\begin{table}[t]", "\\centering",
          "\\caption{Agreement between graders on the 200 items of each sample, Gwet's AC2 with linear weights. "
-         "The student pair A--B is the ceiling against which each model grader is read.}",
+         "The researcher pair A--B is the ceiling against which each model grader is read.}",
          "\\label{tab:agreement}", "\\footnotesize",
          "\\begin{tabular}{l cc}", "\\toprule",
          "Pair & Recall & Precision \\\\", "\\midrule"]
